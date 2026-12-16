@@ -9,6 +9,8 @@ test('iPhone : aucun défaut d’affichage', async ({ page }) => {
     await page.setViewportSize({ width, height: 640 });
     for (const e of ECRANS) {
       await aller(page, e);
+      // Safari refuse plus de 100 changements d’historique en 10 secondes : pas plus de 8 écrans par seconde.
+      await page.waitForTimeout(80);
       expect(await defauts(page, width), `${e} à ${width} px`).toEqual([]);
     }
   }

@@ -1,0 +1,85 @@
+import { BoutonGarder, Couverture, Tuile } from '../app/composants';
+import { cartesDues, etat, maintenant } from '../app/etat';
+import { DERNIER_PAS, ideeDuJour, nomCourt } from '../domaine/lecture.ts';
+import { cle } from '../domaine/sauvegarde.ts';
+import type { Livre } from '../domaine/types.ts';
+import { LIVRES } from '../donnees/livres.ts';
+import { Schema } from '../schemas/Schema';
+
+function Reprise({ l, pas }: { l: Livre; pas: number }) {
+  const part = Math.round((pas / DERNIER_PAS) * 100);
+  return (
+    <section class="reprise">
+      <Couverture l={l} />
+      <div class="pile">
+        <div>
+          <h2>{nomCourt(l)}</h2>
+          <p class="pt att">{l.auteur}</p>
+        </div>
+        <div class="barre" role="progressbar" aria-label="Avancement" aria-valuemin={0} aria-valuemax={100} aria-valuenow={part}>
+          <i style={{ width: `${part}%` }} />
+        </div>
+        <a class="ui-btn" href={`#lire/${l.id}/${pas}`}>
+          Reprendre la lecture
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function Aujourdhui() {
+  const { pos, lus } = etat.value;
+  // Le dernier livre ouvert est le dernier de la liste.
+  const id = Object.keys(pos).at(-1);
+  const enCours = LIVRES.find((l) => l.id === id);
+  const n = cartesDues.value.length;
+  const reste = LIVRES.filter((l) => !lus[l.id] && l !== enCours);
+  const { livre, rang } = ideeDuJour(LIVRES, new Date(maintenant.value));
+  const idee = livre.idees[rang];
+  return (
+    <>
+      <h1 tabIndex={-1}>Aujourd’hui</h1>
+      {enCours && <Reprise l={enCours} pas={pos[enCours.id] ?? 1} />}
+      {n > 0 && (
+        <section class="ligne entre">
+          <div>
+            <h2>{`${n} ${n > 1 ? 'idées' : 'idée'} à revoir`}</h2>
+            <p class="pt att">{`Environ ${Math.ceil(n / 3)} min`}</p>
+          </div>
+          <a class="ui-btn ui-btn--outline" href="#reviser">
+            Réviser
+          </a>
+        </section>
+      )}
+      {idee && (
+        <section class="pile" data-sujet={livre.theme}>
+          <h2>Une idée pour aujourd’hui</h2>
+          <div class="jour">
+            <Schema s={idee.s} />
+            <div class="pile">
+              <h3 class="grand">{idee.t}</h3>
+              <p>{idee.x}</p>
+              <p class="pt att">{`${nomCourt(livre)}, ${livre.auteur}`}</p>
+              <div class="ligne">
+                <a class="ui-btn ui-btn--outline" href={`#livre/${livre.id}`}>
+                  Voir le livre
+                </a>
+                <BoutonGarder k={cle(livre.id, rang)} />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+      {reste.length > 0 && (
+        <section class="pile">
+          <h2>Pas encore lus</h2>
+          <div class="grille">
+            {reste.slice(0, 4).map((l) => (
+              <Tuile key={l.id} l={l} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,64 @@
+# Plan : Quintet (résumés de livres visuels)
+
+Maquette, nom et icône validés le 16 décembre 2026 ; lot 1 codé (spec 001).
+
+## 1. Le produit
+
+Application web installable, en français, gratuite, sans compte. Chaque livre tient en 5 idées, chaque idée en un schéma et un court texte. Sujets : développement personnel, productivité, management, décision, communication.
+
+## 2. Benchmark
+
+Recherche rapide du 16 décembre 2026, sur des pages publiques ; les applis n’ont pas été ouvertes. Prix et tailles de catalogue à revérifier avant de les citer ailleurs.
+
+| Appli | Format | Ce qu’on garde | Ce qu’on évite |
+|---|---|---|---|
+| [Koober](https://digitiz.fr/blog/koober/) | Texte et audio en français, moins de 20 min ; [7,99 € par mois](https://apps.apple.com/FR/app/id1062596311) | Le français, le choix des sujets | Pas de schémas repérés, abonnement |
+| [Headway](https://www.autonomous.ai/ourblog/headway-app-review) | Texte, audio, défis, cartes de révision | La révision espacée | Nombreuses notifications, [plaintes sur l’abonnement](https://uk.trustpilot.com/review/makeheadway.com?page=6) |
+| [Blinkist](https://www.blinkist.com/en/learn/blinkist-vs-headway-which-book-summary-app-is-better-in-2026) | Environ 15 min, très grand catalogue | Le découpage en idées | La course au volume |
+| [Imprint](https://apps.apple.com/us/app/imprint-learn-visually/id1482780647) | Cartes illustrées et quiz, en anglais | Une idée par écran, le visuel d’abord | Relances commerciales |
+| [Uptime](https://apps.apple.com/us/app/uptime-get-smarter-stand-out/id1505323328) | 5 min, cartes à balayer | La durée courte | Résumés jugés répétitifs |
+
+## 3. Ce qui distingue Quintet
+
+1. **Le schéma porte l’idée.** Il n’est pas décoratif : il doit se comprendre sans le texte.
+2. **Les limites du livre** ont leur propre écran, dans chaque résumé.
+3. **Retenir sans pression** : révision à 1, 3, 7, 21 et 60 jours, sans série à tenir, sans point ni notification.
+4. **Passer à l’acte** : chaque résumé finit par une action à mettre dans le carnet.
+
+## 4. Écrans
+
+Quatre onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Livres** (recherche, sujets), **Réviser**, **Carnet** (actions, idées gardées). La lecture est en plein écran, en 10 pas : la phrase, 5 idées, les limites, 2 questions, l’action.
+
+## 5. Contenu
+
+- **Textes originaux** : idées reformulées, aucune phrase reprise du livre, aucune couverture d’éditeur. Chaque fiche dit qu’elle ne remplace pas le livre.
+- **Droit** : les idées ne sont pas protégées, leur expression et le plan détaillé d’un livre peuvent l’être. C’est une règle générale rappelée de mémoire : les recherches n’ont donné aucune source fiable. **À vérifier avant de publier.**
+- **Relecture** : les 8 résumés ont été écrits par l’IA à partir de sa connaissance des livres, sans le texte sous les yeux. Chacun porte le statut « à relire » tant qu’une personne qui connaît le livre ne l’a pas validé.
+- **Fabrication** : un livre = un objet de données. 12 types de schémas paramétrés (opposition, marches, tri, rythmes, cercles, boucle, quatre cases, pyramide, échelle, courbes, plus deux propres à une idée : ressenti des pertes, surfaces) et une courbe à curseur. Un nouveau livre ne demande presque jamais de nouveau code.
+
+## 6. Lots
+
+| Lot | Contenu |
+|---|---|
+| 1 | Application installable et hors ligne, 8 livres relus, révision, carnet, export et import des données |
+| 2 | Catalogue porté à 30 livres, par séries de 5 ou 6 |
+| 3 | Version audio : MP3 générés à l’avance par l’outil voix d’Horizon |
+
+## 7. Technique
+
+Même pile que Boussole : Preact, TypeScript, Vite, PWA, Vitest, Playwright. Socle et module `maj.ts` de `perso/socle`, Inter. Données dans `localStorage`. Un test refuse un livre incomplet (5 idées, schéma, question, limites, action, quiz).
+
+## 8. Identité proposée
+
+| Élément | Proposition |
+|---|---|
+| Nom | **Quintet**, choisi le 16 décembre 2026 : cinq idées par livre. Cherché sur l’App Store français seulement ; pas de recherche de marque déposée |
+| Marque | vert fougère, teinte 137 : `oklch(0.5 0.12 137)`, sombre `oklch(0.8 0.14 137)`. Écart à la règle des 25° : 17° de Clean, 18° de Tea Time |
+| Icône | **cinq livres, un penché** (piste 3), choisie le 16 décembre 2026 : `identite/quintet.svg`. Autres pistes dans `identite/pistes-icones` |
+| Adresse | `www/quintet`, `gharel/quintet`, gharel.github.io/quintet |
+
+## 9. Reste ouvert
+
+1. Relecture des 8 résumés par une personne qui connaît les livres.
+2. Vérification juridique sur les résumés.
+3. Choix des livres du lot 2.

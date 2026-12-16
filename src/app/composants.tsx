@@ -1,0 +1,91 @@
+import { minutes, nomCourt } from '../domaine/lecture.ts';
+import { basculer } from '../domaine/sauvegarde.ts';
+import { SUJETS, type Livre } from '../domaine/types.ts';
+import { changer, etat } from './etat';
+import { Icone } from './icones';
+
+/** Motifs de couverture : formes simples dessinées pour l’appli, jamais la couverture de l’éditeur. */
+const MOTIFS = {
+  marches: <path d="M8 92V76h21V60h21V42h21V20h21v72Z" />,
+  cible: (
+    <>
+      <path fill-rule="evenodd" d="M50 8a42 42 0 1 1 0 84 42 42 0 0 1 0-84Zm0 12a30 30 0 1 0 0 60 30 30 0 0 0 0-60Z" />
+      <circle cx="50" cy="50" r="15" />
+    </>
+  ),
+  boite: <path d="M10 56h22l6 12h24l6-12h22v28a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8ZM44 8h12v24h14L50 52 30 32h14Z" />,
+  ondes: (
+    <>
+      <path d="M8 26c14-14 28-14 42 0s28 14 42 0v12c-14 14-28 14-42 0s-28-14-42 0Z" opacity=".45" />
+      <path d="M8 48c14-14 28-14 42 0s28 14 42 0v12c-14 14-28 14-42 0s-28-14-42 0Z" opacity=".7" />
+      <path d="M8 70c14-14 28-14 42 0s28 14 42 0v22H8Z" />
+    </>
+  ),
+  pyramide: (
+    <>
+      <path d="M50 8 62 32H38ZM20 68h60l12 24H8Z" />
+      <path d="M35 38h30l12 24H23Z" opacity=".7" />
+    </>
+  ),
+  bulles: (
+    <>
+      <path d="M16 10h44a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H32L18 60V48h-2a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z" />
+      <path d="M76 42h8a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-2v12L68 80H44a8 8 0 0 1-8-8v-9l5-7h19a16 16 0 0 0 16-14Z" opacity=".65" />
+    </>
+  ),
+  deux: (
+    <>
+      <path d="M46 8v84A42 42 0 0 1 46 8Z" />
+      <path d="M54 8a42 42 0 0 1 0 84V76a26 26 0 0 0 0-52Z" opacity=".65" />
+      <circle cx="60" cy="50" r="12" />
+    </>
+  ),
+  fenetre: <path fill-rule="evenodd" d="M18 8h64a8 8 0 0 1 8 8v68a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Zm4 12v26h22V20Zm34 0v26h22V20ZM22 56v24h22V56Zm34 0v24h22V56Z" />,
+};
+
+/** Couverture. `lue` : son texte compte pour les lecteurs d’écran (dans la grille, il n’est écrit que là). */
+export function Couverture({ l, lue = false }: { l: Livre; lue?: boolean }) {
+  return (
+    <div class="couv" data-sujet={l.theme} aria-hidden={lue ? undefined : 'true'}>
+      <b>{nomCourt(l)}</b>
+      <small>{l.auteur}</small>
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        {MOTIFS[l.motif]}
+      </svg>
+    </div>
+  );
+}
+
+export function Tuile({ l }: { l: Livre }) {
+  return (
+    <a class="livre" href={`#livre/${l.id}`}>
+      <Couverture l={l} lue />
+      <span class="pt att">
+        <span>{SUJETS[l.theme]}</span>
+        {etat.value.lus[l.id] ? (
+          <span class="lu">
+            <Icone nom="coche" />
+            Lu
+          </span>
+        ) : (
+          <span>{minutes(l)} min</span>
+        )}
+      </span>
+    </a>
+  );
+}
+
+export function BoutonGarder({ k }: { k: string }) {
+  return (
+    <button
+      type="button"
+      class="ui-btn ui-btn--ghost ui-btn--icon garde"
+      aria-pressed={etat.value.garde.includes(k)}
+      aria-label="Garder cette idée"
+      title="Garder cette idée"
+      onClick={() => changer({ garde: basculer(etat.value.garde, k) })}
+    >
+      <Icone nom="signet" />
+    </button>
+  );
+}

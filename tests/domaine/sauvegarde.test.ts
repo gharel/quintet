@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest';
+import { chercher, etapeDe, ideeDuJour, minutes } from '../../src/domaine/lecture.ts';
+import { aRevoir, dansJours, ETAT_INITIAL, exporterEtat, finir, importerEtat, juger, lireEtat, prochaine } from '../../src/domaine/sauvegarde.ts';
+import { livre, LIVRES } from '../../src/donnees/livres.ts';
+
+const SOIR = new Date(2026, 11, 16, 22, 30).getTime();
+const deep = livre('deep');
+if (!deep) throw new Error('livre absent');
+
+describe('révision', () => {
+  it('un livre lu le soir revient le lendemain matin', () => {
+    const e = finir({ ...ETAT_INITIAL, pos: { deep: 8, gtd: 2 } }, deep, SOIR);
+    expect(e.pos).toEqual({ gtd: 2 });
+    expect(aRevoir(e, SOIR)).toEqual([]);
+    expect(aRevoir(e, new Date(2026, 11, 17, 0, 0).getTime())).toHaveLength(5);
+  });
+  it('une relecture ne remet rien à zéro', () => {
+    const e = finir(ETAT_INITIAL, deep, SOIR);
+    const avance = { ...e, cartes: { ...e.cartes, 'deep:0': { n: 3, du: SOIR + 1e9 } } };
+    expect(finir(avance, deep, SOIR + 5e8)).toBe(avance);
+  });
+  it('1, 3, 7, 21, 60 jours, puis reste à 60 ; un oubli revient à 1', () => {
+    let c = { n: 0, du: SOIR };
+    const jours = [3, 7, 21, 60, 60].map((j) => {
+      c = juger(c, true, SOIR);
+      return c.du === dansJours(j, SOIR);
+    });
+    expect(jours).toEqual([true, true, true, true, true]);
+    expect(juger(c, false, SOIR)).toEqual({ n: 0, du: dansJours(1, SOIR) });
+  });
+  it('la plus ancienne carte d’abord, et la prochaine date', () => {
+    const e = { ...ETAT_INITIAL, cartes: { 'deep:0': { n: 0, du: 20 }, 'deep:1': { n: 0, du: 10 }, 'deep:2': { n: 0, du: 99 } } };
+    expect(aRevoir(e, 50)).toEqual(['deep:1', 'deep:0']);
+    expect(prochaine(e)).toBe(10);
+    expect(prochaine(ETAT_INITIAL)).toBeNull();
+  });
+});
+
+describe('sauvegarde', () => {
+  it('export puis import rend le même état', () => {
+    const e = { ...finir(ETAT_INITIAL, deep, SOIR), pos: { gtd: 3 }, garde: ['deep:2'], actions: [{ id: 'deep', fait: true }] };
+    expect(importerEtat(exporterEtat(e, '2026-12-16'), LIVRES)).toEqual(e);
+  });
+  it('refuse un autre fichier', () => {
+    for (const t of ['', '[]', 'null', '{"appli":"boussole","etat":{}}', '{"appli":"quintet"}']) expect(importerEtat(t, LIVRES)).toBeNull();
+  });
+  it('écarte ce qui est abîmé ou inconnu', () => {
+    const e = lireEtat(
+      { lus: { deep: 'hier', inconnu: 5 }, pos: { gtd: 99, deep: 2.5 }, garde: ['deep:9', 'deep:1', 'deep:1', 4], cartes: { 'deep:0': { n: 9, du: 1 }, 'deep:1': null, '__proto__': {} }, actions: [{ id: 'deep' }, { id: 'deep', fait: true }, null] },
+      LIVRES,
+    );
+    expect(e).toEqual({ lus: {}, pos: {}, garde: ['deep:1'], cartes: {}, actions: [{ id: 'deep', fait: false }] });
+    expect(lireEtat('n’importe quoi', LIVRES)).toEqual(ETAT_INITIAL);
+  });
+});
+
+describe('lecture', () => {
+  it('dix pas', () => {
+    expect(Array.from({ length: 10 }, (_, i) => etapeDe(i).genre)).toEqual(['phrase', 'idee', 'idee', 'idee', 'idee', 'idee', 'limites', 'question', 'question', 'action']);
+  });
+  it('recherche sans accents, dans le désordre, avec le sujet', () => {
+    expect(chercher(LIVRES, 'kahneman', '').map((l) => l.id)).toEqual(['systemes']);
+    expect(chercher(LIVRES, 'reussir organiser', '').map((l) => l.id)).toEqual(['gtd']);
+    expect(chercher(LIVRES, "l'urgent zzz", '')).toEqual([]);
+    expect(chercher(LIVRES, '', 'manag')).toHaveLength(2);
+  });
+  it('idée du jour : stable dans la journée, toutes passent', () => {
+    const j = (n: number) => ideeDuJour(LIVRES, new Date(2026, 0, 1 + n, 9));
+    expect(ideeDuJour(LIVRES, new Date(2026, 0, 1, 23, 59))).toEqual(j(0));
+    expect(new Set(Array.from({ length: 40 }, (_, n) => `${j(n).livre.id}:${j(n).rang}`)).size).toBe(40);
+  });
+  it('durée courte', () => {
+    for (const l of LIVRES) expect(minutes(l), l.id).toBeLessThanOrEqual(4);
+  });
+});

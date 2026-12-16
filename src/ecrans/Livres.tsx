@@ -82,7 +82,7 @@ export function Fiche({ l }: { l: Livre }) {
               <p>
                 <b>Résumé lu.</b>{' '}
                 {date !== null && (date <= maintenant.value ? <a href="#reviser">Ses idées sont à revoir.</a> : `Ses idées reviennent dans Réviser ${quand(date, maintenant.value)}.`)}
-                {ajoutees > 0 && ` Depuis, ${ajoutees} ${ajoutees > 1 ? 'idées ont été ajoutées' : 'idée a été ajoutée'} : relisez le résumé pour les réviser.`}
+                {ajoutees > 0 && ` Depuis, ${ajoutees} ${ajoutees > 1 ? 'idées ont été ajoutées' : 'idée a été ajoutée'} : relisez le résumé pour ${ajoutees > 1 ? 'les' : 'la'} réviser.`}
               </p>
             </div>
           )}

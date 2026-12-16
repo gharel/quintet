@@ -62,7 +62,7 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
 test('livre lu avant l’ajout d’idées : signalé, puis complété par une relecture', async ({ page }) => {
   const cartes = Object.fromEntries([0, 1, 2, 3, 4].map((k) => [`equipe:${k}`, { n: 0, du: 4e12 }]));
   await ouvrir(page, '#livre/equipe', { lus: { equipe: 1 }, cartes });
-  await expect(page.getByText('Depuis, 1 idée a été ajoutée')).toBeVisible();
+  await expect(page.getByText('Depuis, 1 idée a été ajoutée : relisez le résumé pour la réviser.')).toBeVisible();
   await aller(page, '#lire/equipe/10');
   await page.getByRole('button', { name: 'Terminer' }).click();
   await expect(page.getByText('Résumé lu.')).toBeVisible();

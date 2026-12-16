@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.4.1 (17 décembre 2026)
+
+- Révision et quiz plus exigeants : les questions partent de situations concrètes, et les fausses réponses sont des réflexes courants ou des idées voisines.
+
 ## 0.4.0 (17 décembre 2026)
 
 Idées condensées, réponses au choix, progrès (spec 004).

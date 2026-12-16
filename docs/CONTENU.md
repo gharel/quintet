@@ -16,11 +16,15 @@ Un livre très riche reste un résumé : reformuler, choisir ses propres exemple
 
 ## Réponses de révision
 
-Chaque idée a quatre réponses (`r`) : la bonne en premier, puis trois fausses. L’appli les mélange.
+Chaque idée a quatre réponses (`r`) : la bonne en premier, puis trois fausses. L’appli les mélange. Les mêmes règles valent pour les questions du quiz.
 
-- **Plausibles** : une erreur que ferait quelqu’un qui a lu trop vite, une idée reçue, ou une autre idée du même livre.
+**Essai à faire pour chaque question : quelqu’un qui n’a pas lu le livre doit hésiter.** Si le bon sens ou la politesse suffit à trouver, c’est la question qu’il faut changer.
+
+- **Mettre en situation** : partir d’un cas concret où le réflexe naturel est l’erreur que le livre corrige. Préférer « Vous avez manqué une séance, que faire ? » à « Que dit l’auteur des oublis ? ».
+- **Plausibles** : un conseil raisonnable que donnerait un ami sensé, une idée reçue, ou une autre idée du même livre. Au moins une doit être presque juste. Pour une liste ordonnée, échanger deux éléments voisins.
 - **Fausses sans discussion** : si un lecteur peut défendre la réponse, la changer ou préciser la question.
 - **De même forme** : même construction et longueur proche. La bonne ne doit pas se repérer parce qu’elle est la plus longue ou la plus précise.
+- **Sans indice** : pas de « toujours », « jamais » ou « seul » qui trahit une fausse réponse, ni de mot de la question repris dans la bonne seulement.
 - **Ni absurdes, ni pièges de mots**, ni « toutes les réponses ».
 
 ## Ce qui suit le nombre d’idées

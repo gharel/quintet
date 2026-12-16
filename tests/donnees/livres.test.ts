@@ -52,8 +52,8 @@ describe.each(LIVRES.map((l) => [l.id, l] as const))('%s', (_, l) => {
     for (const i of l.idees) {
       expect(new Set(i.r).size, i.q).toBe(4);
       const [bonne, ...fausses] = i.r.map((x) => x.length) as [number, number, number, number];
-      expect(bonne, i.q).toBeLessThanOrEqual(1.7 * Math.max(...fausses));
-      expect(bonne, i.q).toBeGreaterThanOrEqual(0.5 * Math.min(...fausses));
+      expect(bonne, i.q).toBeLessThanOrEqual(1.2 * Math.max(...fausses));
+      expect(bonne, i.q).toBeGreaterThanOrEqual(0.75 * Math.min(...fausses));
     }
     const plusLongue = l.idees.filter((i) => i.r.slice(1).every((x) => x.length < i.r[0].length)).length;
     expect(plusLongue, 'bonne réponse la plus longue').toBeLessThanOrEqual(Math.ceil(l.idees.length / 2));

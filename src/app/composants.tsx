@@ -68,7 +68,7 @@ export function Tuile({ l }: { l: Livre }) {
             Lu
           </span>
         ) : (
-          <span>{etat.value.pos[l.id] ? 'En cours' : `${minutes(l)} min`}</span>
+          <span>{etat.value.pos[l.id] ? 'En cours' : `${l.idees.length} idées, ${minutes(l)} min`}</span>
         )}
       </span>
     </a>

@@ -96,6 +96,7 @@ main{padding:24px 16px calc(96px + env(safe-area-inset-bottom));max-width:1040px
 .plan a{display:flex;gap:14px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--border);text-decoration:none}
 .plan a:hover span{text-decoration:underline;text-underline-offset:4px}
 .plan b{color:var(--t);width:18px;font-variant-numeric:tabular-nums}
+.partie h3{margin-top:20px;color:var(--t)}
 .these{font-size:18px;line-height:1.45}
 
 /* Lecteur */
@@ -105,6 +106,7 @@ main{padding:24px 16px calc(96px + env(safe-area-inset-bottom));max-width:1040px
 .lhaut{display:flex;align-items:center;gap:8px;padding:8px 0}
 .lhaut>p{flex:1;max-width:none;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .segs{display:flex;gap:4px;padding-bottom:8px}
+.segs.serre{gap:2px}
 .segs i{flex:1;height:4px;border-radius:2px;background:var(--border)}
 .segs i.ok{background:var(--t)}
 .lbas{display:flex;gap:10px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:var(--background)}

@@ -1,6 +1,6 @@
 # Quintet
 
-Des livres résumés en 5 idées et 5 schémas : développement personnel, productivité, management, décision, communication. Application web gratuite, en français, installable, sans compte.
+L’essentiel d’un livre, avec un schéma et un court texte par idée : développement personnel, productivité, management, décision, communication. Application web gratuite, en français, installable, sans compte.
 
 **https://gharel.github.io/quintet/**
 

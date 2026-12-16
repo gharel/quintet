@@ -26,6 +26,10 @@ export type DonneesSchema =
   | { type: 'curseur' | 'perte' | 'aires' };
 
 export interface Idee {
+  /** Numéro permanent, clé des révisions et du carnet : l’ordre de lecture peut changer, pas lui. Jamais réutilisé. */
+  k: number;
+  /** Nom de la partie qui commence à cette idée (livres de plus de 12 idées). */
+  partie?: string;
   /** Titre, texte court, schéma, question de révision. */
   t: string;
   x: string;

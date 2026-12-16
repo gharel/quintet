@@ -16,7 +16,7 @@ export default defineConfig(({ command, isPreview }) => ({
       manifest: {
         name: 'Quintet',
         short_name: 'Quintet',
-        description: 'Des livres résumés en 5 idées et 5 schémas, à lire en 3 minutes et à réviser.',
+        description: 'L’essentiel d’un livre en quelques minutes : un schéma par idée, à lire et à réviser.',
         lang: 'fr',
         start_url: './',
         scope: './',

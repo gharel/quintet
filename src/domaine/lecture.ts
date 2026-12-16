@@ -1,25 +1,39 @@
-// Parcours d’un résumé : la phrase, 5 idées, les limites, 2 questions, l’action.
-import type { Livre } from './types.ts';
+// Parcours d’un résumé : la phrase, les idées (autant que le livre en a), les limites, les questions, l’action.
+import type { Idee, Livre } from './types.ts';
 
-export const DERNIER_PAS = 9;
-const NB_IDEES = 5;
+export const dernierPas = (l: Livre): number => l.idees.length + l.quiz.length + 2;
 
 export type Etape = { genre: 'phrase' | 'limites' | 'action' } | { genre: 'idee' | 'question'; rang: number };
 
-export function etapeDe(pas: number): Etape {
+export function etapeDe(l: Livre, pas: number): Etape {
+  const n = l.idees.length;
   if (pas <= 0) return { genre: 'phrase' };
-  if (pas <= NB_IDEES) return { genre: 'idee', rang: pas - 1 };
-  if (pas === NB_IDEES + 1) return { genre: 'limites' };
-  if (pas < DERNIER_PAS) return { genre: 'question', rang: pas - NB_IDEES - 2 };
+  if (pas <= n) return { genre: 'idee', rang: pas - 1 };
+  if (pas === n + 1) return { genre: 'limites' };
+  if (pas < dernierPas(l)) return { genre: 'question', rang: pas - n - 2 };
   return { genre: 'action' };
 }
 
 export const nomCourt = (l: Livre): string => l.court ?? l.titre;
 
-/** 180 mots par minute, plus une minute pour regarder les schémas. */
+interface Partie {
+  nom: string;
+  idees: { i: Idee; rang: number }[];
+}
+/** Idées regroupées par partie ; une seule, sans nom, pour un livre court. `rang` : place dans la lecture. */
+export function parties(l: Livre): Partie[] {
+  const r: Partie[] = [];
+  l.idees.forEach((i, rang) => {
+    if (i.partie || !r.length) r.push({ nom: i.partie ?? '', idees: [] });
+    r.at(-1)?.idees.push({ i, rang });
+  });
+  return r;
+}
+
+/** 180 mots par minute, plus 12 secondes par schéma. */
 export function minutes(l: Livre): number {
   const mots = [l.these, ...l.idees.flatMap((i) => [i.t, i.x]), l.limites, l.action].join(' ').split(/\s+/).length;
-  return Math.ceil(mots / 180) + 1;
+  return Math.ceil(mots / 180 + l.idees.length / 5);
 }
 
 /** Sans accents ni majuscules, apostrophes droites. */
@@ -41,11 +55,15 @@ export function aLire(livres: readonly Livre[], e: { lus: Record<string, number>
   return [...l.filter((x) => x.theme === sujet), ...l.filter((x) => x.theme !== sujet)];
 }
 
-/** Une idée par jour, toujours la même pour un jour donné ; le pas de 7 évite deux idées du même livre de suite. */
+const pgcd = (a: number, b: number): number => (b ? pgcd(b, a % b) : a);
+
+/** Une idée par jour, toujours la même pour un jour donné. Grand pas, premier avec le total : toutes passent, sans deux idées du même livre de suite. */
 export function ideeDuJour(livres: readonly Livre[], date: Date): { livre: Livre; rang: number } {
   const toutes = livres.flatMap((livre) => livre.idees.map((_, rang) => ({ livre, rang })));
   const jour = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
-  const choix = toutes[(jour * 7) % toutes.length];
+  let saut = Math.ceil(toutes.length * 0.38);
+  while (pgcd(saut, toutes.length) > 1) saut++;
+  const choix = toutes[(jour * saut) % toutes.length];
   if (!choix) throw new Error('Aucun livre');
   return choix;
 }

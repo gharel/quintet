@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.3.0 (16 décembre 2026)
+
+Nombre d’idées propre à chaque livre (spec 003).
+
+- Les 8 livres passent de 40 à 87 idées : de 6 pour « Les cinq dysfonctions d’une équipe » à 23 pour « Système 1, système 2 ».
+- Livres longs découpés en parties ; quiz plus long quand il y a plus d’idées.
+- Révision : 5 nouvelles idées par jour au plus.
+- Livre déjà lu : les idées ajoutées sont signalées, le relire les met en révision.
+
 ## 0.2.0 (16 décembre 2026)
 
 Confort de lecture et guidage (spec 002).

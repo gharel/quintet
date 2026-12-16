@@ -2,23 +2,23 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BoutonGarder, Couverture } from '../app/composants';
 import { changer, etat } from '../app/etat';
 import { Icone } from '../app/icones';
-import { DERNIER_PAS, etapeDe, nomCourt } from '../domaine/lecture.ts';
-import { cle, finir } from '../domaine/sauvegarde.ts';
+import { dernierPas, etapeDe, nomCourt, parties } from '../domaine/lecture.ts';
+import { cle, finir, PAR_JOUR } from '../domaine/sauvegarde.ts';
 import type { Livre, Question } from '../domaine/types.ts';
 import { Schema } from '../schemas/Schema';
 
 /** Change de pas sans remplir l’historique : le bouton retour sort de la lecture. */
 function aller(l: Livre, pas: number): void {
   if (pas < 0) return;
-  location.replace(pas > DERNIER_PAS ? `#livre/${l.id}` : `#lire/${l.id}/${pas}`);
+  location.replace(pas > dernierPas(l) ? `#livre/${l.id}` : `#lire/${l.id}/${pas}`);
 }
 
 type Choix = number | null;
 
-function Quiz({ q, rang, choix, setChoix }: { q: Question; rang: number; choix: Choix; setChoix: (c: Choix) => void }) {
+function Quiz({ q, rang, total, choix, setChoix }: { q: Question; rang: number; total: number; choix: Choix; setChoix: (c: Choix) => void }) {
   return (
     <div class="carte revue">
-      <p class="sujet">{`Question ${rang + 1} sur 2`}</p>
+      <p class="sujet">{`Question ${rang + 1} sur ${total}`}</p>
       <h1 tabIndex={-1}>{q.q}</h1>
       <div class="choix">
         {q.r.map((r, i) => {
@@ -46,7 +46,7 @@ function Action({ l }: { l: Livre }) {
     <div class="carte revue">
       <p class="sujet">À faire</p>
       <h1 tabIndex={-1}>{l.action}</h1>
-      <p class="corps att">Les 5 idées du livre reviennent dans Réviser, à partir du lendemain de la lecture.</p>
+      <p class="corps att">{`Les ${l.idees.length} idées du livre reviennent dans Réviser dès le lendemain de la lecture${l.idees.length > PAR_JOUR ? `, ${PAR_JOUR} par jour au plus` : ''}.`}</p>
       <button type="button" class="ui-btn ui-btn--outline auto" aria-pressed={pris} onClick={() => changer({ actions: pris ? etat.value.actions.filter((a) => a.id !== l.id) : [...etat.value.actions, { id: l.id, fait: false }] })}>
         <Icone nom={pris ? 'coche' : 'plus'} />
         {pris ? 'Dans votre carnet' : 'Ajouter à mon carnet'}
@@ -56,15 +56,16 @@ function Action({ l }: { l: Livre }) {
 }
 
 function Pas({ l, pas, choix, setChoix }: { l: Livre; pas: number; choix: Choix; setChoix: (c: Choix) => void }) {
-  const e = etapeDe(pas);
+  const e = etapeDe(l, pas);
   if (e.genre === 'idee') {
     const i = l.idees[e.rang];
+    const partie = parties(l).findLast((p) => (p.idees[0]?.rang ?? 0) <= e.rang)?.nom;
     if (!i) return null;
     return (
       <div class="carte deux">
         <Schema s={i.s} />
         <div class="pile">
-          <p class="sujet">{`Idée ${e.rang + 1} sur 5`}</p>
+          <p class="sujet">{`${partie ? `${partie}. ` : ''}Idée ${e.rang + 1} sur ${l.idees.length}`}</p>
           <h1 tabIndex={-1}>{i.t}</h1>
           <p class="corps">{i.x}</p>
         </div>
@@ -73,7 +74,7 @@ function Pas({ l, pas, choix, setChoix }: { l: Livre; pas: number; choix: Choix;
   }
   if (e.genre === 'question') {
     const q = l.quiz[e.rang];
-    return q ? <Quiz q={q} rang={e.rang} choix={choix} setChoix={setChoix} /> : null;
+    return q ? <Quiz q={q} rang={e.rang} total={l.quiz.length} choix={choix} setChoix={setChoix} /> : null;
   }
   if (e.genre === 'limites')
     return (
@@ -96,17 +97,19 @@ function Pas({ l, pas, choix, setChoix }: { l: Livre; pas: number; choix: Choix;
   );
 }
 
-const SUITE: Partial<Record<number, string>> = { 0: 'Voir les 5 idées', 6: 'Passer au quiz', [DERNIER_PAS]: 'Terminer' };
+const SUITE = { phrase: 'Commencer', idee: 'Suivant', limites: 'Passer au quiz', question: 'Suivant', action: 'Terminer' };
 
 export function Lecteur({ l, pas }: { l: Livre; pas: number }) {
   const depart = useRef<[number, number] | null>(null);
-  const e = etapeDe(pas);
+  const e = etapeDe(l, pas);
+  const dernier = dernierPas(l);
+  const idee = e.genre === 'idee' ? l.idees[e.rang] : undefined;
   const [choix, setChoix] = useState<Choix>(null);
   const sansReponse = e.genre === 'question' && choix === null;
 
   // Avant l’affichage : quitter aussitôt la carte ne doit pas perdre le pas atteint.
   useLayoutEffect(() => {
-    if (pas === DERNIER_PAS) changer(finir(etat.value, l, Date.now()));
+    if (pas === dernier) changer(finir(etat.value, l, Date.now()));
     else if (pas > 0 && !etat.value.lus[l.id]) {
       // Remis en fin de liste : « Reprendre » propose le dernier livre ouvert.
       const reste = Object.entries(etat.value.pos).filter(([k]) => k !== l.id);
@@ -114,9 +117,9 @@ export function Lecteur({ l, pas }: { l: Livre; pas: number }) {
     }
     const clavier = (ev: KeyboardEvent) => {
       if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.target instanceof HTMLInputElement) return;
-      if (ev.key === 'ArrowRight' && pas < DERNIER_PAS) aller(l, pas + 1);
+      if (ev.key === 'ArrowRight' && pas < dernier) aller(l, pas + 1);
       else if (ev.key === 'ArrowLeft') aller(l, pas - 1);
-      else if (ev.key === 'Escape') aller(l, DERNIER_PAS + 1);
+      else if (ev.key === 'Escape') aller(l, dernier + 1);
     };
     addEventListener('keydown', clavier);
     return () => removeEventListener('keydown', clavier);
@@ -136,19 +139,19 @@ export function Lecteur({ l, pas }: { l: Livre; pas: number }) {
         const x = t.clientX - depart.current[0];
         const y = t.clientY - depart.current[1];
         depart.current = null;
-        if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y) && (x > 0 || pas < DERNIER_PAS)) aller(l, pas + (x < 0 ? 1 : -1));
+        if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y) && (x > 0 || pas < dernier)) aller(l, pas + (x < 0 ? 1 : -1));
       }}
     >
       <div class="lentete">
         <div class="lhaut">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Fermer la lecture" title="Fermer la lecture" onClick={() => aller(l, DERNIER_PAS + 1)}>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Fermer la lecture" title="Fermer la lecture" onClick={() => aller(l, dernier + 1)}>
             <Icone nom="croix" />
           </button>
           <p>{nomCourt(l)}</p>
-          {e.genre === 'idee' && <BoutonGarder k={cle(l.id, e.rang)} />}
+          {idee && <BoutonGarder k={cle(l, idee)} />}
         </div>
-        <div class="segs" role="progressbar" aria-label="Avancement" aria-valuemin={1} aria-valuemax={DERNIER_PAS + 1} aria-valuenow={pas + 1}>
-          {Array.from({ length: DERNIER_PAS + 1 }, (_, i) => (
+        <div class={dernier > 15 ? 'segs serre' : 'segs'} role="progressbar" aria-label="Avancement" aria-valuemin={1} aria-valuemax={dernier + 1} aria-valuenow={pas + 1}>
+          {Array.from({ length: dernier + 1 }, (_, i) => (
             <i key={i} class={i <= pas ? 'ok' : ''} />
           ))}
         </div>
@@ -161,7 +164,7 @@ export function Lecteur({ l, pas }: { l: Livre; pas: number }) {
           </button>
         )}
         <button type="button" class={`ui-btn ui-btn--lg${sansReponse ? ' ui-btn--outline' : ''}`} onClick={() => aller(l, pas + 1)}>
-          {sansReponse ? 'Passer' : (SUITE[pas] ?? 'Suivant')}
+          {sansReponse ? 'Passer' : SUITE[e.genre]}
         </button>
       </div>
     </div>

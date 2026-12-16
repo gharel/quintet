@@ -1,13 +1,13 @@
 import { BoutonGarder, Couverture, Tuile } from '../app/composants';
 import { cartesDues, etat, maintenant } from '../app/etat';
-import { aLire, DERNIER_PAS, ideeDuJour, minutes, nomCourt } from '../domaine/lecture.ts';
+import { aLire, dernierPas, ideeDuJour, minutes, nomCourt } from '../domaine/lecture.ts';
 import { cle } from '../domaine/sauvegarde.ts';
 import type { Livre } from '../domaine/types.ts';
 import { LIVRES } from '../donnees/livres.ts';
 import { Schema } from '../schemas/Schema';
 
 function Reprise({ l, pas }: { l: Livre; pas: number }) {
-  const part = Math.round((pas / DERNIER_PAS) * 100);
+  const part = Math.round((pas / dernierPas(l)) * 100);
   return (
     <section class="reprise">
       <Couverture l={l} />
@@ -31,14 +31,14 @@ function Reprise({ l, pas }: { l: Livre; pas: number }) {
 function Depart({ l, premier }: { l: Livre; premier: boolean }) {
   return (
     <section class="pile">
-      {premier && <p class="these">Des livres résumés en 5 idées et 5 schémas. Comptez 3 minutes par livre.</p>}
+      {premier && <p class="these">L’essentiel d’un livre en quelques minutes, avec un schéma et un court texte par idée.</p>}
       <h2>{premier ? 'Pour commencer' : 'À lire ensuite'}</h2>
       <div class="reprise">
         <Couverture l={l} />
         <div class="pile">
           <div>
             <h3 class="grand">{nomCourt(l)}</h3>
-            <p class="pt att">{`${l.auteur}, ${minutes(l)} min`}</p>
+            <p class="pt att">{`${l.auteur}. ${l.idees.length} idées, ${minutes(l)} min.`}</p>
           </div>
           <a class={`ui-btn${premier ? '' : ' ui-btn--outline'}`} href={premier ? `#lire/${l.id}/0` : `#livre/${l.id}`}>
             {premier ? 'Lire le résumé' : 'Voir le livre'}
@@ -91,7 +91,7 @@ export function Aujourdhui() {
                 <a class="ui-btn ui-btn--outline" href={`#livre/${livre.id}`}>
                   Voir le livre
                 </a>
-                <BoutonGarder k={cle(livre.id, rang)} />
+                <BoutonGarder k={cle(livre, idee)} />
               </div>
             </div>
           </div>

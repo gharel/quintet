@@ -3,8 +3,8 @@ import { BoutonGarder } from '../app/composants';
 import { changer, etat } from '../app/etat';
 import { Icone } from '../app/icones';
 import { nomCourt } from '../domaine/lecture.ts';
-import { lireCle } from '../domaine/sauvegarde.ts';
-import { livre } from '../donnees/livres.ts';
+import { trouver } from '../domaine/sauvegarde.ts';
+import { livre, LIVRES } from '../donnees/livres.ts';
 
 function Action({ id }: { id: string }) {
   const { actions } = etat.value;
@@ -55,14 +55,13 @@ export function Carnet() {
         {vues.garde.length === 0 && <p class="att">Touchez le signet d’une idée pour la garder.</p>}
         <ul>
           {vues.garde.map((k) => {
-            const { id, rang } = lireCle(k);
-            const l = livre(id);
-            const idee = l?.idees[rang];
-            if (!l || !idee) return null;
+            const t = trouver(k, LIVRES);
+            if (!t) return null;
+            const { l, idee, rang } = t;
             const la = garde.includes(k);
             return (
               <li key={k} class={`idee${la ? '' : ' retire'}`}>
-                <a href={`#lire/${id}/${rang + 1}`}>
+                <a href={`#lire/${l.id}/${rang + 1}`}>
                   <b>{idee.t}</b>
                   <span class="pt att">{la ? nomCourt(l) : 'Retirée du carnet'}</span>
                 </a>

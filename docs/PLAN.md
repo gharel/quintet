@@ -4,7 +4,7 @@ Maquette, nom et icône validés le 16 décembre 2026 ; lot 1 codé (spec 001).
 
 ## 1. Le produit
 
-Application web installable, en français, gratuite, sans compte. Chaque livre tient en 5 idées, chaque idée en un schéma et un court texte. Sujets : développement personnel, productivité, management, décision, communication.
+Application web installable, en français, gratuite, sans compte. Chaque livre a autant d’idées qu’il en contient vraiment (règle : `CONTENU.md`), chaque idée tient en un schéma et un court texte. Sujets : développement personnel, productivité, management, décision, communication.
 
 ## 2. Benchmark
 
@@ -27,7 +27,7 @@ Recherche rapide du 16 décembre 2026, sur des pages publiques ; les applis n’
 
 ## 4. Écrans
 
-Quatre onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Livres** (recherche, sujets), **Réviser**, **Carnet** (actions, idées gardées). La lecture est en plein écran, en 10 pas : la phrase, 5 idées, les limites, 2 questions, l’action.
+Quatre onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Livres** (recherche, sujets), **Réviser**, **Carnet** (actions, idées gardées). La lecture est en plein écran, pas à pas : la phrase, les idées, les limites, les questions, l’action.
 
 ## 5. Contenu
 
@@ -46,13 +46,13 @@ Quatre onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **L
 
 ## 7. Technique
 
-Même pile que Boussole : Preact, TypeScript, Vite, PWA, Vitest, Playwright. Socle et module `maj.ts` de `perso/socle`, Inter. Données dans `localStorage`. Un test refuse un livre incomplet (5 idées, schéma, question, limites, action, quiz).
+Même pile que Boussole : Preact, TypeScript, Vite, PWA, Vitest, Playwright. Socle et module `maj.ts` de `perso/socle`, Inter. Données dans `localStorage`. Un test refuse un livre incomplet (idées, schéma, question, limites, action, quiz).
 
 ## 8. Identité proposée
 
 | Élément | Proposition |
 |---|---|
-| Nom | **Quintet**, choisi le 16 décembre 2026 : cinq idées par livre. Cherché sur l’App Store français seulement ; pas de recherche de marque déposée |
+| Nom | **Quintet**, choisi le 16 décembre 2026 : cinq idées par livre à l’origine. Le nombre d’idées est libre depuis la 0.3.0 ; le nom reste, porté par les cinq livres de l’icône. Cherché sur l’App Store français seulement ; pas de recherche de marque déposée |
 | Marque | vert fougère, teinte 137 : `oklch(0.5 0.12 137)`, sombre `oklch(0.8 0.14 137)`. Écart à la règle des 25° : 17° de Clean, 18° de Tea Time |
 | Icône | **cinq livres, un penché** (piste 3), choisie le 16 décembre 2026 : `identite/quintet.svg`. Autres pistes dans `identite/pistes-icones` |
 | Adresse | `www/quintet`, `gharel/quintet`, gharel.github.io/quintet |

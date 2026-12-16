@@ -14,18 +14,18 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await expect(page.getByText('1 livre', { exact: true })).toBeVisible();
   await page.locator('.grille a').click();
   await page.getByRole('link', { name: 'Lire le résumé' }).click();
-  await page.getByRole('button', { name: 'Voir les 5 idées' }).click();
+  await page.getByRole('button', { name: 'Commencer' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await page.getByRole('button', { name: 'Garder cette idée' }).click();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByText('Idée 2 sur 5')).toBeVisible();
+  await expect(page.getByText('Idée 2 sur 23')).toBeVisible();
 
   // Interrompu, puis repris au même endroit.
   await page.keyboard.press('Escape');
   await page.reload();
   await page.getByRole('link', { name: 'Reprendre la lecture' }).click();
-  await expect(page.getByText('Idée 2 sur 5')).toBeVisible();
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Suivant' }).click();
+  await expect(page.getByText('Idée 2 sur 23')).toBeVisible();
+  for (let i = 0; i < 22; i++) await page.getByRole('button', { name: 'Suivant' }).click();
   await page.getByRole('button', { name: 'Passer au quiz' }).click();
   await expect(page.getByRole('button', { name: 'Passer' })).toBeVisible();
   await page.getByRole('button', { name: 'L’aversion à la perte' }).click();
@@ -34,6 +34,7 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await page.getByRole('button', { name: 'Ce qu’ont duré des travaux semblables' }).click();
   await expect(page.getByText('Oui.')).toBeVisible();
   await page.getByRole('button', { name: 'Suivant' }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Passer' }).click();
   await page.getByRole('button', { name: 'Ajouter à mon carnet' }).click();
   await page.getByRole('button', { name: 'Terminer' }).click();
   await expect(page.getByRole('link', { name: 'Relire le résumé' })).toBeVisible();
@@ -58,6 +59,16 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await expect(page.getByRole('checkbox')).toBeChecked();
 });
 
+test('livre lu avant l’ajout d’idées : signalé, puis complété par une relecture', async ({ page }) => {
+  const cartes = Object.fromEntries([0, 1, 2, 3, 4].map((k) => [`equipe:${k}`, { n: 0, du: 4e12 }]));
+  await ouvrir(page, '#livre/equipe', { lus: { equipe: 1 }, cartes });
+  await expect(page.getByText('Depuis, 1 idée a été ajoutée')).toBeVisible();
+  await aller(page, '#lire/equipe/10');
+  await page.getByRole('button', { name: 'Terminer' }).click();
+  await expect(page.getByText('Résumé lu.')).toBeVisible();
+  await expect(page.getByText('a été ajoutée')).toHaveCount(0);
+});
+
 test('carnet : retirer puis annuler', async ({ page }) => {
   await ouvrir(page, '#carnet', REMPLI);
   await page.getByRole('button', { name: 'Retirer cette action' }).last().click();
@@ -75,7 +86,7 @@ test('le bouton retour sort de la lecture', async ({ page }) => {
   await ouvrir(page, '#livres');
   await page.locator('.grille a').first().click();
   await page.getByRole('link', { name: 'Lire le résumé' }).click();
-  for (const b of ['Voir les 5 idées', 'Suivant', 'Suivant']) await page.getByRole('button', { name: b }).click();
+  for (const b of ['Commencer', 'Suivant', 'Suivant']) await page.getByRole('button', { name: b }).click();
   await page.goBack();
   await expect(page.getByRole('link', { name: 'Reprendre la lecture' })).toBeVisible();
   await page.goBack();
@@ -106,7 +117,7 @@ test('schéma à curseur', async ({ page }) => {
   await page.getByRole('slider').focus();
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByText('Après 364 jours')).toBeVisible();
-  await expect(page.getByText('Idée 1 sur 5')).toBeVisible();
+  await expect(page.getByText('Idée 1 sur 13')).toBeVisible();
 });
 
 test('thème choisi gardé, adresse inconnue sans erreur', async ({ page }) => {

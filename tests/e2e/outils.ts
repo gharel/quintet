@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type Page } from '@playwright/test';
+import { dernierPas } from '../../src/domaine/lecture';
 import { LIVRES } from '../../src/donnees/livres';
 
 /** Échoue sur toute erreur JavaScript ou console pendant le test. */
@@ -30,7 +31,7 @@ export const REMPLI = {
   ],
   cartes: { 'habitudes:0': { n: 0, du: 1 }, 'habitudes:1': { n: 0, du: 2 }, 'candor:0': { n: 0, du: 3 } },
 };
-export const ECRANS = ['#aujourdhui', '#livres', '#reviser', '#carnet', '#reglages', ...LIVRES.flatMap((l) => [`#livre/${l.id}`, ...Array.from({ length: 10 }, (_, i) => `#lire/${l.id}/${i}`)])];
+export const ECRANS = ['#aujourdhui', '#livres', '#reviser', '#carnet', '#reglages', ...LIVRES.flatMap((l) => [`#livre/${l.id}`, ...Array.from({ length: dernierPas(l) + 1 }, (_, i) => `#lire/${l.id}/${i}`)])];
 export const TAILLES = [
   { width: 320, height: 640 },
   { width: 390, height: 844 },

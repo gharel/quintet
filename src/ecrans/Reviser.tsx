@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { cartesDues, changer, etat, maintenant } from '../app/etat';
 import { nomCourt } from '../domaine/lecture.ts';
-import { delai, juger, lireCle, prochaine, quand } from '../domaine/sauvegarde.ts';
-import { livre } from '../donnees/livres.ts';
+import { delai, juger, prochaine, quand, trouver } from '../domaine/sauvegarde.ts';
+import { LIVRES } from '../donnees/livres.ts';
 import { Schema } from '../schemas/Schema';
 
 const dans = (j: number) => (j === 1 ? 'Demain' : `Dans ${j} jours`);
@@ -11,9 +11,7 @@ function Carte({ k, restantes, focus, noter }: { k: string; restantes: number; f
   const [vue, setVue] = useState(false);
   const question = useRef<HTMLHeadingElement>(null);
   const reponse = useRef<HTMLHeadingElement>(null);
-  const { id, rang } = lireCle(k);
-  const l = livre(id);
-  const idee = l?.idees[rang];
+  const { l, idee } = trouver(k, LIVRES) ?? {};
   const carte = etat.value.cartes[k];
   useEffect(() => {
     if (focus) question.current?.focus({ preventScroll: true });

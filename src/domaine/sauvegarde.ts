@@ -1,5 +1,6 @@
 // Tout ce que l’appli retient, gardé sur l’appareil et exportable.
-import type { Livre } from './types.ts';
+import { dernierPas } from './lecture.ts';
+import type { Idee, Livre } from './types.ts';
 
 /** Carte de révision : palier atteint et jour où elle revient (millisecondes). */
 export interface Carte {
@@ -10,7 +11,7 @@ export interface Etat {
   /** Livres finis (date) et pas atteint dans ceux en cours. */
   lus: Record<string, number>;
   pos: Record<string, number>;
-  /** Idées gardées et cartes : clé « livre:rang ». */
+  /** Idées gardées et cartes : clé « livre:numéro de l’idée ». */
   garde: string[];
   cartes: Record<string, Carte>;
   actions: { id: string; fait: boolean }[];
@@ -25,10 +26,14 @@ export const dansJours = (n: number, maintenant: number): number => {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime();
 };
 
-export const cle = (id: string, rang: number): string => `${id}:${rang}`;
-export function lireCle(c: string): { id: string; rang: number } {
-  const [id = '', rang = '0'] = c.split(':');
-  return { id, rang: Number(rang) };
+export const cle = (l: Livre, i: Idee): string => `${l.id}:${i.k}`;
+const idDe = (c: string): string => c.split(':')[0] ?? '';
+/** Retrouve l’idée d’une clé, et sa place dans la lecture. */
+export function trouver(c: string, livres: readonly Livre[]): { l: Livre; idee: Idee; rang: number } | null {
+  const l = livres.find((x) => x.id === idDe(c));
+  const rang = l?.idees.findIndex((i) => cle(l, i) === c) ?? -1;
+  const idee = l?.idees[rang];
+  return l && idee ? { l, idee, rang } : null;
 }
 
 /** Cartes à revoir, la plus ancienne d’abord. */
@@ -40,7 +45,7 @@ export const aRevoir = (e: Etat, maintenant: number): string[] =>
 
 /** Prochaine révision, de tout ou d’un seul livre. */
 export const prochaine = (e: Etat, id?: string): number | null => {
-  const l = Object.entries(e.cartes).flatMap(([k, c]) => (id === undefined || lireCle(k).id === id ? [c.du] : []));
+  const l = Object.entries(e.cartes).flatMap(([k, c]) => (id === undefined || idDe(k) === id ? [c.du] : []));
   return l.length ? Math.min(...l) : null;
 };
 
@@ -57,11 +62,18 @@ export function juger(c: Carte, su: boolean, maintenant: number): Carte {
   return { n: palier(c, su), du: dansJours(delai(c, su), maintenant) };
 }
 
-/** Livre fini : ses idées entrent en révision le lendemain. Une relecture ne remet rien à zéro. */
+/** Idées absentes de la révision : toutes avant la lecture, celles ajoutées au résumé après. */
+export const pasEnRevision = (e: Etat, l: Livre): Idee[] => l.idees.filter((i) => !e.cartes[cle(l, i)]);
+
+/** Nouvelles idées par jour : un livre long ne remplit pas la révision du lendemain. */
+export const PAR_JOUR = 5;
+
+/** Livre fini : ses idées entrent en révision dès le lendemain, PAR_JOUR à la fois. Une relecture n’ajoute que celles qui manquent. */
 export function finir(e: Etat, l: Livre, maintenant: number): Etat {
-  if (e.lus[l.id]) return e;
-  const nouvelles = Object.fromEntries(l.idees.map((_, i) => [cle(l.id, i), { n: 0, du: dansJours(1, maintenant) }]));
-  return { ...e, lus: { ...e.lus, [l.id]: maintenant }, pos: sans(e.pos, l.id), cartes: { ...nouvelles, ...e.cartes } };
+  const manquent = pasEnRevision(e, l);
+  if (e.lus[l.id] && !manquent.length) return e;
+  const nouvelles = Object.fromEntries(manquent.map((i, n) => [cle(l, i), { n: 0, du: dansJours(1 + Math.floor(n / PAR_JOUR), maintenant) }]));
+  return { ...e, lus: { ...e.lus, [l.id]: e.lus[l.id] ?? maintenant }, pos: sans(e.pos, l.id), cartes: { ...nouvelles, ...e.cartes } };
 }
 
 const sans = <T>(o: Record<string, T>, k: string): Record<string, T> => Object.fromEntries(Object.entries(o).filter(([c]) => c !== k));
@@ -75,13 +87,18 @@ const MAX_DATE = 8e15;
 /** Relit un état enregistré ou importé : ce qui est inconnu ou abîmé est écarté. */
 export function lireEtat(brut: unknown, livres: readonly Livre[]): Etat {
   const b = objet(brut);
-  const ids = new Set(livres.map((l) => l.id));
-  const cles = new Set(livres.flatMap((l) => l.idees.map((_, i) => cle(l.id, i))));
+  const ids = new Map(livres.map((l) => [l.id, l]));
+  const cles = new Set(livres.flatMap((l) => l.idees.map((i) => cle(l, i))));
   const garde = Array.isArray(b['garde']) ? b['garde'].filter((k): k is string => typeof k === 'string' && cles.has(k)) : [];
   const vus = new Set<string>();
   return {
     lus: Object.fromEntries(Object.entries(objet(b['lus'])).filter((x): x is [string, number] => ids.has(x[0]) && nombre(x[1], 1, MAX_DATE))),
-    pos: Object.fromEntries(Object.entries(objet(b['pos'])).filter((x): x is [string, number] => ids.has(x[0]) && Number.isInteger(x[1]) && nombre(x[1], 1, 8))),
+    pos: Object.fromEntries(
+      Object.entries(objet(b['pos'])).filter((x): x is [string, number] => {
+        const l = ids.get(x[0]);
+        return l !== undefined && Number.isInteger(x[1]) && nombre(x[1], 1, dernierPas(l) - 1);
+      }),
+    ),
     garde: [...new Set(garde)],
     cartes: Object.fromEntries(
       Object.entries(objet(b['cartes'])).flatMap(([k, v]) => {

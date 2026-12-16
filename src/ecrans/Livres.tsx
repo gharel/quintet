@@ -2,8 +2,8 @@ import { signal } from '@preact/signals';
 import { Couverture, Tuile } from '../app/composants';
 import { etat, maintenant } from '../app/etat';
 import { Icone } from '../app/icones';
-import { aLire, chercher, minutes } from '../domaine/lecture.ts';
-import { prochaine, quand } from '../domaine/sauvegarde.ts';
+import { aLire, chercher, minutes, parties } from '../domaine/lecture.ts';
+import { pasEnRevision, prochaine, quand } from '../domaine/sauvegarde.ts';
 import { SUJETS, type Livre } from '../domaine/types.ts';
 import { LIVRES } from '../donnees/livres.ts';
 
@@ -60,6 +60,7 @@ export function Fiche({ l }: { l: Livre }) {
   const lu = Boolean(etat.value.lus[l.id]);
   const pas = lu ? 0 : (etat.value.pos[l.id] ?? 0);
   const date = prochaine(etat.value, l.id);
+  const ajoutees = lu ? pasEnRevision(etat.value, l).length : 0;
   const suite = lu ? aLire(LIVRES, etat.value, l.theme).slice(0, 3) : [];
   return (
     <>
@@ -72,7 +73,7 @@ export function Fiche({ l }: { l: Livre }) {
         <div class="pile fiche-tete">
           <p class="sujet">{SUJETS[l.theme]}</p>
           <h1 tabIndex={-1}>{l.titre}</h1>
-          <p class="att">{`${l.auteur}, ${l.annee}. ${minutes(l)} min de lecture.`}</p>
+          <p class="att">{`${l.auteur}, ${l.annee}. ${l.idees.length} idées, ${minutes(l)} min de lecture.`}</p>
         </div>
         <div class="pile large fiche-corps">
           {lu && (
@@ -81,6 +82,7 @@ export function Fiche({ l }: { l: Livre }) {
               <p>
                 <b>Résumé lu.</b>{' '}
                 {date !== null && (date <= maintenant.value ? <a href="#reviser">Ses idées sont à revoir.</a> : `Ses idées reviennent dans Réviser ${quand(date, maintenant.value)}.`)}
+                {ajoutees > 0 && ` Depuis, ${ajoutees} ${ajoutees > 1 ? 'idées ont été ajoutées' : 'idée a été ajoutée'} : relisez le résumé pour les réviser.`}
               </p>
             </div>
           )}
@@ -93,17 +95,22 @@ export function Fiche({ l }: { l: Livre }) {
             <p>{l.pour}</p>
           </div>
           <div>
-            <h2>Les 5 idées</h2>
-            <ol class="plan">
-              {l.idees.map((i, k) => (
-                <li key={i.t}>
-                  <a href={`#lire/${l.id}/${k + 1}`}>
-                    <b>{k + 1}</b>
-                    <span>{i.t}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <h2>{`Les ${l.idees.length} idées`}</h2>
+            {parties(l).map((p) => (
+              <div key={p.nom} class="partie">
+                {p.nom && <h3>{p.nom}</h3>}
+                <ol class="plan">
+                  {p.idees.map(({ i, rang }) => (
+                    <li key={i.k}>
+                      <a href={`#lire/${l.id}/${rang + 1}`}>
+                        <b>{rang + 1}</b>
+                        <span>{i.t}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
           </div>
           <p class="pt att">
             Résumé original, sans lien avec l’auteur ni l’éditeur. Il ne remplace pas le livre.

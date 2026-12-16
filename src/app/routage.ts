@@ -1,5 +1,5 @@
 // Navigation par ancre : #livres, #livre/deep, #lire/deep/3.
-import { DERNIER_PAS } from '../domaine/lecture.ts';
+import { dernierPas } from '../domaine/lecture.ts';
 import type { Livre } from '../domaine/types.ts';
 import { livre } from '../donnees/livres.ts';
 
@@ -28,7 +28,7 @@ export function lireAncre(hash: string): Route {
     case 'lire': {
       const l = livre(id);
       if (!l) return { ecran: 'livres' };
-      return ecran === 'livre' ? { ecran, livre: l } : { ecran, livre: l, pas: Math.min(DERNIER_PAS, Math.max(0, Math.trunc(Number(pas)) || 0)) };
+      return ecran === 'livre' ? { ecran, livre: l } : { ecran, livre: l, pas: Math.min(dernierPas(l), Math.max(0, Math.trunc(Number(pas)) || 0)) };
     }
     default:
       return { ecran: 'aujourdhui' };

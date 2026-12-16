@@ -1,8 +1,9 @@
 import { signal } from '@preact/signals';
 import { Couverture, Tuile } from '../app/composants';
-import { etat } from '../app/etat';
+import { etat, maintenant } from '../app/etat';
 import { Icone } from '../app/icones';
-import { chercher, minutes } from '../domaine/lecture.ts';
+import { aLire, chercher, minutes } from '../domaine/lecture.ts';
+import { prochaine, quand } from '../domaine/sauvegarde.ts';
 import { SUJETS, type Livre } from '../domaine/types.ts';
 import { LIVRES } from '../donnees/livres.ts';
 
@@ -32,6 +33,19 @@ export function Livres() {
         <p class="pt att" role="status">
           {l.length ? `${l.length} ${l.length > 1 ? 'livres' : 'livre'}` : 'Aucun livre trouvé. Essayez un autre mot ou un autre sujet.'}
         </p>
+        {l.length === 0 && (
+          <button
+            type="button"
+            class="ui-btn ui-btn--outline auto"
+            onClick={() => {
+              recherche.value = '';
+              sujet.value = '';
+              document.getElementById('cherche')?.focus();
+            }}
+          >
+            Tout afficher
+          </button>
+        )}
         <div class="grille">
           {l.map((x) => (
             <Tuile key={x.id} l={x} />
@@ -45,6 +59,8 @@ export function Livres() {
 export function Fiche({ l }: { l: Livre }) {
   const lu = Boolean(etat.value.lus[l.id]);
   const pas = lu ? 0 : (etat.value.pos[l.id] ?? 0);
+  const date = prochaine(etat.value, l.id);
+  const suite = lu ? aLire(LIVRES, etat.value, l.theme).slice(0, 3) : [];
   return (
     <>
       <a class="ui-btn ui-btn--ghost ui-btn--sm retour" href="#livres">
@@ -53,14 +69,23 @@ export function Fiche({ l }: { l: Livre }) {
       </a>
       <article class="fiche" data-sujet={l.theme}>
         <Couverture l={l} />
-        <div class="pile large">
-          <div class="pile">
-            <p class="sujet">{SUJETS[l.theme]}</p>
-            <h1 tabIndex={-1}>{l.titre}</h1>
-            <p class="att">{`${l.auteur}, ${l.annee}. ${minutes(l)} min de lecture.`}</p>
-          </div>
+        <div class="pile fiche-tete">
+          <p class="sujet">{SUJETS[l.theme]}</p>
+          <h1 tabIndex={-1}>{l.titre}</h1>
+          <p class="att">{`${l.auteur}, ${l.annee}. ${minutes(l)} min de lecture.`}</p>
+        </div>
+        <div class="pile large fiche-corps">
+          {lu && (
+            <div class="fini">
+              <Icone nom="coche" />
+              <p>
+                <b>Résumé lu.</b>{' '}
+                {date !== null && (date <= maintenant.value ? <a href="#reviser">Ses idées sont à revoir.</a> : `Ses idées reviennent dans Réviser ${quand(date, maintenant.value)}.`)}
+              </p>
+            </div>
+          )}
           <p class="these">{l.these}</p>
-          <a class="ui-btn ui-btn--lg auto" href={`#lire/${l.id}/${pas}`}>
+          <a class={`ui-btn ui-btn--lg auto${lu ? ' ui-btn--outline' : ''}`} href={`#lire/${l.id}/${pas}`}>
             {pas ? 'Reprendre la lecture' : lu ? 'Relire le résumé' : 'Lire le résumé'}
           </a>
           <div>
@@ -86,6 +111,16 @@ export function Fiche({ l }: { l: Livre }) {
           </p>
         </div>
       </article>
+      {suite.length > 0 && (
+        <section class="pile">
+          <h2>À lire ensuite</h2>
+          <div class="grille">
+            {suite.map((x) => (
+              <Tuile key={x.id} l={x} />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

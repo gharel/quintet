@@ -5,7 +5,11 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await page.clock.install({ time: new Date(2026, 11, 16, 21) });
   await ouvrir(page);
   await expect(page.getByText('Reprendre la lecture')).toHaveCount(0);
+  await expect(page.getByText('Pour commencer')).toBeVisible();
   await page.getByRole('link', { name: 'Livres', exact: true }).click();
+  await page.getByLabel('Chercher un titre').fill('zzz');
+  await page.getByRole('button', { name: 'Tout afficher' }).click();
+  await expect(page.getByText('8 livres')).toBeVisible();
   await page.getByLabel('Chercher un titre').fill('kahneman');
   await expect(page.getByText('1 livre', { exact: true })).toBeVisible();
   await page.locator('.grille a').click();
@@ -23,6 +27,7 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await expect(page.getByText('Idée 2 sur 5')).toBeVisible();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Suivant' }).click();
   await page.getByRole('button', { name: 'Passer au quiz' }).click();
+  await expect(page.getByRole('button', { name: 'Passer' })).toBeVisible();
   await page.getByRole('button', { name: 'L’aversion à la perte' }).click();
   await expect(page.getByText('Non, c’est « L’ancrage ».')).toBeVisible();
   await page.getByRole('button', { name: 'Suivant' }).click();
@@ -32,12 +37,14 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await page.getByRole('button', { name: 'Ajouter à mon carnet' }).click();
   await page.getByRole('button', { name: 'Terminer' }).click();
   await expect(page.getByRole('link', { name: 'Relire le résumé' })).toBeVisible();
+  await expect(page.getByText('Ses idées reviennent dans Réviser demain.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'À lire ensuite' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Carnet' }).click();
   await page.getByRole('checkbox').check();
   await expect(page.locator('.idee')).toHaveCount(1);
   await page.getByRole('link', { name: 'Réviser' }).click();
-  await expect(page.getByText('Prochaine idée jeudi 17 décembre')).toBeVisible();
+  await expect(page.getByText('Rien à revoir aujourd’hui. Prochaine idée demain.')).toBeVisible();
 
   // Le lendemain.
   await page.clock.setFixedTime(new Date(2026, 11, 17, 8));
@@ -46,9 +53,22 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
     await page.getByRole('button', { name: 'Voir la réponse' }).click();
     await page.getByRole('button', { name: bouton }).click();
   }
-  await expect(page.getByText('Prochaine idée vendredi 18 décembre')).toBeVisible();
+  await expect(page.getByText('5 idées revues. Prochaine idée demain.')).toBeVisible();
   await page.getByRole('link', { name: 'Carnet' }).click();
   await expect(page.getByRole('checkbox')).toBeChecked();
+});
+
+test('carnet : retirer puis annuler', async ({ page }) => {
+  await ouvrir(page, '#carnet', REMPLI);
+  await page.getByRole('button', { name: 'Retirer cette action' }).last().click();
+  await expect(page.getByText('Retirée du carnet')).toBeVisible();
+  await page.getByRole('button', { name: 'Remettre cette action' }).click();
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(1);
+  await page.locator('.idee').first().getByRole('button').click();
+  await expect(page.locator('.idee')).toHaveCount(3);
+  await page.reload();
+  await expect(page.locator('.idee')).toHaveCount(2);
+  await expect(page.getByRole('checkbox')).toHaveCount(2);
 });
 
 test('le bouton retour sort de la lecture', async ({ page }) => {

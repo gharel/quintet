@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 0.2.0 (16 décembre 2026)
+
+Confort de lecture et guidage (spec 002).
+
+- Accueil : présentation à la première visite, un livre pour commencer, puis un livre à lire ensuite.
+- Fiche : titre et bouton de lecture visibles sans défiler sur téléphone ; « Résumé lu » avec la date de la première révision.
+- Lecture : cartes resserrées sur petit écran, fondu quand le texte continue, « Passer » au quiz.
+- Révision : boutons toujours visibles, avec le délai de retour ; nombre d’idées revues à la fin.
+- Carnet : une action peut être retirée ; un retrait s’annule.
+- Livres : « En cours » sur un livre commencé, « Tout afficher » quand la recherche ne donne rien.
+
 ## 0.1.0 (16 décembre 2026)
 
 Première version (spec 001).

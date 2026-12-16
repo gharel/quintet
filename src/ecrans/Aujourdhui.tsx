@@ -1,6 +1,6 @@
 import { BoutonGarder, Couverture, Tuile } from '../app/composants';
 import { cartesDues, etat, maintenant } from '../app/etat';
-import { DERNIER_PAS, ideeDuJour, nomCourt } from '../domaine/lecture.ts';
+import { aLire, DERNIER_PAS, ideeDuJour, minutes, nomCourt } from '../domaine/lecture.ts';
 import { cle } from '../domaine/sauvegarde.ts';
 import type { Livre } from '../domaine/types.ts';
 import { LIVRES } from '../donnees/livres.ts';
@@ -27,19 +27,45 @@ function Reprise({ l, pas }: { l: Livre; pas: number }) {
   );
 }
 
+/** Aucun livre en cours : un seul livre proposé, pour ne pas avoir à choisir. */
+function Depart({ l, premier }: { l: Livre; premier: boolean }) {
+  return (
+    <section class="pile">
+      {premier && <p class="these">Des livres résumés en 5 idées et 5 schémas. Comptez 3 minutes par livre.</p>}
+      <h2>{premier ? 'Pour commencer' : 'À lire ensuite'}</h2>
+      <div class="reprise">
+        <Couverture l={l} />
+        <div class="pile">
+          <div>
+            <h3 class="grand">{nomCourt(l)}</h3>
+            <p class="pt att">{`${l.auteur}, ${minutes(l)} min`}</p>
+          </div>
+          <a class={`ui-btn${premier ? '' : ' ui-btn--outline'}`} href={premier ? `#lire/${l.id}/0` : `#livre/${l.id}`}>
+            {premier ? 'Lire le résumé' : 'Voir le livre'}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Aujourdhui() {
   const { pos, lus } = etat.value;
   // Le dernier livre ouvert est le dernier de la liste.
   const id = Object.keys(pos).at(-1);
   const enCours = LIVRES.find((l) => l.id === id);
   const n = cartesDues.value.length;
-  const reste = LIVRES.filter((l) => !lus[l.id] && l !== enCours);
+  const dernierLu = Object.entries(lus).sort(([, a], [, b]) => b - a)[0]?.[0];
+  const nonLus = aLire(LIVRES, etat.value, LIVRES.find((l) => l.id === dernierLu)?.theme);
+  const suivant = enCours ? undefined : nonLus[0];
+  const reste = LIVRES.filter((l) => !lus[l.id] && l !== enCours && l !== suivant);
   const { livre, rang } = ideeDuJour(LIVRES, new Date(maintenant.value));
   const idee = livre.idees[rang];
   return (
     <>
       <h1 tabIndex={-1}>Aujourd’hui</h1>
       {enCours && <Reprise l={enCours} pas={pos[enCours.id] ?? 1} />}
+      {suivant && dernierLu === undefined && <Depart l={suivant} premier />}
       {n > 0 && (
         <section class="ligne entre">
           <div>
@@ -51,6 +77,7 @@ export function Aujourdhui() {
           </a>
         </section>
       )}
+      {suivant && dernierLu !== undefined && <Depart l={suivant} premier={false} />}
       {idee && (
         <section class="pile" data-sujet={livre.theme}>
           <h2>Une idée pour aujourd’hui</h2>

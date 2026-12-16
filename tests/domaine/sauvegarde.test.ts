@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { chercher, etapeDe, ideeDuJour, minutes } from '../../src/domaine/lecture.ts';
-import { aRevoir, dansJours, ETAT_INITIAL, exporterEtat, finir, importerEtat, juger, lireEtat, prochaine } from '../../src/domaine/sauvegarde.ts';
+import { aLire, chercher, etapeDe, ideeDuJour, minutes } from '../../src/domaine/lecture.ts';
+import { aRevoir, dansJours, delai, ETAT_INITIAL, exporterEtat, finir, importerEtat, juger, lireEtat, prochaine, quand } from '../../src/domaine/sauvegarde.ts';
 import { livre, LIVRES } from '../../src/donnees/livres.ts';
 
 const SOIR = new Date(2026, 11, 16, 22, 30).getTime();
@@ -33,6 +33,12 @@ describe('révision', () => {
     expect(aRevoir(e, 50)).toEqual(['deep:1', 'deep:0']);
     expect(prochaine(e)).toBe(10);
     expect(prochaine(ETAT_INITIAL)).toBeNull();
+    expect(prochaine(e, 'gtd')).toBeNull();
+  });
+  it('annonce le délai appliqué, et la date en clair', () => {
+    for (const n of [0, 1, 2, 3, 4]) for (const su of [true, false]) expect(juger({ n, du: 0 }, su, SOIR).du).toBe(dansJours(delai({ n, du: 0 }, su), SOIR));
+    expect(quand(dansJours(1, SOIR), SOIR)).toBe('demain');
+    expect(quand(dansJours(2, SOIR), SOIR)).toBe('vendredi 18 décembre');
   });
 });
 
@@ -68,6 +74,12 @@ describe('lecture', () => {
     const j = (n: number) => ideeDuJour(LIVRES, new Date(2026, 0, 1 + n, 9));
     expect(ideeDuJour(LIVRES, new Date(2026, 0, 1, 23, 59))).toEqual(j(0));
     expect(new Set(Array.from({ length: 40 }, (_, n) => `${j(n).livre.id}:${j(n).rang}`)).size).toBe(40);
+  });
+  it('livre suivant : même sujet d’abord, ni lu ni commencé', () => {
+    const l = aLire(LIVRES, { lus: { equipe: 1 }, pos: { habitudes: 2 } }, 'manag');
+    expect(l[0]?.id).toBe('candor');
+    expect(l.map((x) => x.id)).not.toContain('habitudes');
+    expect(l).toHaveLength(LIVRES.length - 2);
   });
   it('durée courte', () => {
     for (const l of LIVRES) expect(minutes(l), l.id).toBeLessThanOrEqual(4);

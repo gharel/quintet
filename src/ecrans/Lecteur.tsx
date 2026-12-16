@@ -13,8 +13,9 @@ function aller(l: Livre, pas: number): void {
   location.replace(pas > DERNIER_PAS ? `#livre/${l.id}` : `#lire/${l.id}/${pas}`);
 }
 
-function Quiz({ q, rang }: { q: Question; rang: number }) {
-  const [choix, setChoix] = useState<number | null>(null);
+type Choix = number | null;
+
+function Quiz({ q, rang, choix, setChoix }: { q: Question; rang: number; choix: Choix; setChoix: (c: Choix) => void }) {
   return (
     <div class="carte revue">
       <p class="sujet">{`Question ${rang + 1} sur 2`}</p>
@@ -46,14 +47,15 @@ function Action({ l }: { l: Livre }) {
       <p class="sujet">À faire</p>
       <h1 tabIndex={-1}>{l.action}</h1>
       <p class="corps att">Les 5 idées du livre reviennent dans Réviser, à partir du lendemain de la lecture.</p>
-      <button type="button" class="ui-btn ui-btn--outline auto" aria-disabled={pris} onClick={() => !pris && changer({ actions: [...etat.value.actions, { id: l.id, fait: false }] })}>
+      <button type="button" class="ui-btn ui-btn--outline auto" aria-pressed={pris} onClick={() => changer({ actions: pris ? etat.value.actions.filter((a) => a.id !== l.id) : [...etat.value.actions, { id: l.id, fait: false }] })}>
+        <Icone nom={pris ? 'coche' : 'plus'} />
         {pris ? 'Dans votre carnet' : 'Ajouter à mon carnet'}
       </button>
     </div>
   );
 }
 
-function Pas({ l, pas }: { l: Livre; pas: number }) {
+function Pas({ l, pas, choix, setChoix }: { l: Livre; pas: number; choix: Choix; setChoix: (c: Choix) => void }) {
   const e = etapeDe(pas);
   if (e.genre === 'idee') {
     const i = l.idees[e.rang];
@@ -71,7 +73,7 @@ function Pas({ l, pas }: { l: Livre; pas: number }) {
   }
   if (e.genre === 'question') {
     const q = l.quiz[e.rang];
-    return q ? <Quiz q={q} rang={e.rang} /> : null;
+    return q ? <Quiz q={q} rang={e.rang} choix={choix} setChoix={setChoix} /> : null;
   }
   if (e.genre === 'limites')
     return (
@@ -99,6 +101,8 @@ const SUITE: Partial<Record<number, string>> = { 0: 'Voir les 5 idées', 6: 'Pas
 export function Lecteur({ l, pas }: { l: Livre; pas: number }) {
   const depart = useRef<[number, number] | null>(null);
   const e = etapeDe(pas);
+  const [choix, setChoix] = useState<Choix>(null);
+  const sansReponse = e.genre === 'question' && choix === null;
 
   // Avant l’affichage : quitter aussitôt la carte ne doit pas perdre le pas atteint.
   useLayoutEffect(() => {
@@ -149,15 +153,15 @@ export function Lecteur({ l, pas }: { l: Livre; pas: number }) {
           ))}
         </div>
       </div>
-      <Pas l={l} pas={pas} />
+      <Pas l={l} pas={pas} choix={choix} setChoix={setChoix} />
       <div class="lbas">
         {pas > 0 && (
           <button type="button" class="ui-btn ui-btn--outline ui-btn--lg" onClick={() => aller(l, pas - 1)}>
             Précédent
           </button>
         )}
-        <button type="button" class="ui-btn ui-btn--lg" onClick={() => aller(l, pas + 1)}>
-          {SUITE[pas] ?? 'Suivant'}
+        <button type="button" class={`ui-btn ui-btn--lg${sansReponse ? ' ui-btn--outline' : ''}`} onClick={() => aller(l, pas + 1)}>
+          {sansReponse ? 'Passer' : (SUITE[pas] ?? 'Suivant')}
         </button>
       </div>
     </div>

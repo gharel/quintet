@@ -35,6 +35,12 @@ export function chercher(livres: readonly Livre[], texte: string, sujet: string)
   });
 }
 
+/** Livres ni lus ni commencés : ceux du même sujet d’abord, puis l’ordre du catalogue. */
+export function aLire(livres: readonly Livre[], e: { lus: Record<string, number>; pos: Record<string, number> }, sujet?: string): Livre[] {
+  const l = livres.filter((x) => !e.lus[x.id] && !e.pos[x.id]);
+  return [...l.filter((x) => x.theme === sujet), ...l.filter((x) => x.theme !== sujet)];
+}
+
 /** Une idée par jour, toujours la même pour un jour donné ; le pas de 7 évite deux idées du même livre de suite. */
 export function ideeDuJour(livres: readonly Livre[], date: Date): { livre: Livre; rang: number } {
   const toutes = livres.flatMap((livre) => livre.idees.map((_, rang) => ({ livre, rang })));

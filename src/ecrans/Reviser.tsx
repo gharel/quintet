@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { cartesDues, changer, etat } from '../app/etat';
+import { cartesDues, changer, etat, maintenant } from '../app/etat';
 import { nomCourt } from '../domaine/lecture.ts';
-import { juger, lireCle, prochaine } from '../domaine/sauvegarde.ts';
+import { delai, juger, lireCle, prochaine, quand } from '../domaine/sauvegarde.ts';
 import { livre } from '../donnees/livres.ts';
 import { Schema } from '../schemas/Schema';
 
-function Carte({ k, restantes, focus }: { k: string; restantes: number; focus: boolean }) {
+const dans = (j: number) => (j === 1 ? 'Demain' : `Dans ${j} jours`);
+
+function Carte({ k, restantes, focus, noter }: { k: string; restantes: number; focus: boolean; noter: () => void }) {
   const [vue, setVue] = useState(false);
   const question = useRef<HTMLHeadingElement>(null);
   const reponse = useRef<HTMLHeadingElement>(null);
@@ -21,7 +23,10 @@ function Carte({ k, restantes, focus }: { k: string; restantes: number; focus: b
     if (vue) reponse.current?.focus({ preventScroll: true });
   }, [vue]);
   if (!l || !idee || !carte) return null;
-  const repondre = (su: boolean) => changer({ cartes: { ...etat.value.cartes, [k]: juger(carte, su, Date.now()) } });
+  const repondre = (su: boolean) => {
+    noter();
+    changer({ cartes: { ...etat.value.cartes, [k]: juger(carte, su, Date.now()) } });
+  };
   return (
     <div class="revue pile large" data-sujet={l.theme}>
       <div class="ligne entre">
@@ -44,18 +49,22 @@ function Carte({ k, restantes, focus }: { k: string; restantes: number; focus: b
         )}
       </section>
       {vue ? (
-        <div class="duo">
+        <div class="duo fixe">
           <button type="button" class="ui-btn ui-btn--outline ui-btn--lg" onClick={() => repondre(false)}>
-            À revoir
+            <span>À revoir</span>
+            <small>{dans(delai(carte, false))}</small>
           </button>
           <button type="button" class="ui-btn ui-btn--lg" onClick={() => repondre(true)}>
-            Je savais
+            <span>Je savais</span>
+            <small>{dans(delai(carte, true))}</small>
           </button>
         </div>
       ) : (
-        <button type="button" class="ui-btn ui-btn--lg" onClick={() => setVue(true)}>
-          Voir la réponse
-        </button>
+        <div class="fixe">
+          <button type="button" class="ui-btn ui-btn--lg" onClick={() => setVue(true)}>
+            Voir la réponse
+          </button>
+        </div>
       )}
     </div>
   );
@@ -63,12 +72,13 @@ function Carte({ k, restantes, focus }: { k: string; restantes: number; focus: b
 
 export function Reviser() {
   const premiere = useRef(cartesDues.value[0]);
+  const vues = useRef(0);
   const titre = useRef<HTMLHeadingElement>(null);
   const k = cartesDues.value[0];
   useEffect(() => {
     if (!k && premiere.current) titre.current?.focus({ preventScroll: true });
   }, [k]);
-  if (k) return <Carte key={k} k={k} restantes={cartesDues.value.length} focus={k !== premiere.current} />;
+  if (k) return <Carte key={k} k={k} restantes={cartesDues.value.length} focus={k !== premiere.current} noter={() => (vues.current += 1)} />;
 
   const date = prochaine(etat.value);
   return (
@@ -80,7 +90,7 @@ export function Reviser() {
         <p role="status">
           {date === null
             ? 'Les idées d’un livre arrivent ici le lendemain de sa lecture.'
-            : `Rien à revoir aujourd’hui. Prochaine idée ${new Date(date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}.`}
+            : `${vues.current ? `${vues.current} ${vues.current > 1 ? 'idées revues' : 'idée revue'}.` : 'Rien à revoir aujourd’hui.'} Prochaine idée ${quand(date, maintenant.value)}.`}
         </p>
         <a class="ui-btn ui-btn--outline auto" href="#livres">
           Choisir un livre

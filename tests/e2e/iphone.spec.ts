@@ -14,6 +14,19 @@ test('iPhone : aucun défaut d’affichage', async ({ page }) => {
   }
 });
 
+test('iPhone : boutons principaux visibles sans défiler', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 640 });
+  await ouvrir(page, '#livre/habitudes', REMPLI);
+  await expect(page.getByRole('link', { name: 'Relire le résumé' })).toBeInViewport({ ratio: 1 });
+  for (const l of ['equipe', 'sept', 'cnv']) {
+    await aller(page, `#livre/${l}`);
+    await expect(page.getByRole('link', { name: 'Lire le résumé' })).toBeInViewport({ ratio: 1 });
+  }
+  await aller(page, '#reviser');
+  await page.getByRole('button', { name: 'Voir la réponse' }).tap();
+  for (const name of ['À revoir', 'Je savais']) await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
+});
+
 test('iPhone : lecture au doigt', async ({ page }) => {
   await ouvrir(page, '#livre/deep');
   await page.getByRole('link', { name: 'Lire le résumé' }).tap();

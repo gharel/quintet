@@ -38,15 +38,23 @@ export const aRevoir = (e: Etat, maintenant: number): string[] =>
     .sort(([, a], [, b]) => a.du - b.du)
     .map(([k]) => k);
 
-export const prochaine = (e: Etat): number | null => {
-  const l = Object.values(e.cartes).map((c) => c.du);
+/** Prochaine révision, de tout ou d’un seul livre. */
+export const prochaine = (e: Etat, id?: string): number | null => {
+  const l = Object.entries(e.cartes).flatMap(([k, c]) => (id === undefined || lireCle(k).id === id ? [c.du] : []));
   return l.length ? Math.min(...l) : null;
 };
 
+/** « demain », sinon « jeudi 17 décembre ». */
+export const quand = (date: number, maintenant: number): string =>
+  date < dansJours(2, maintenant) ? 'demain' : `${new Date(date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}`;
+
+const palier = (c: Carte, su: boolean): number => (su ? Math.min(c.n + 1, PALIERS.length - 1) : 0);
+/** Nombre de jours avant le retour de la carte, selon la réponse. */
+export const delai = (c: Carte, su: boolean): number => PALIERS[palier(c, su)] ?? 1;
+
 /** Su : palier suivant. Pas su : retour au premier. Une carte nouvelle est au palier 0 (un jour). */
 export function juger(c: Carte, su: boolean, maintenant: number): Carte {
-  const n = su ? Math.min(c.n + 1, PALIERS.length - 1) : 0;
-  return { n, du: dansJours(PALIERS[n] ?? 1, maintenant) };
+  return { n: palier(c, su), du: dansJours(delai(c, su), maintenant) };
 }
 
 /** Livre fini : ses idées entrent en révision le lendemain. Une relecture ne remet rien à zéro. */

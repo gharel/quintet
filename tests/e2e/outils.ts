@@ -29,9 +29,11 @@ export const REMPLI = {
     { id: 'habitudes', fait: true },
     { id: 'candor', fait: false },
   ],
+  lectures: Array.from({ length: 9 }, (_, i) => [i % 2 ? 'habitudes' : 'candor', Date.now() - ((i * i) % 13) * 864e5]),
+  revues: { [new Date().toLocaleDateString('en-CA')]: [12, 9] },
   cartes: { 'habitudes:0': { n: 0, du: 1 }, 'habitudes:1': { n: 0, du: 2 }, 'candor:0': { n: 0, du: 3 } },
 };
-export const ECRANS = ['#aujourdhui', '#livres', '#reviser', '#carnet', '#reglages', ...LIVRES.flatMap((l) => [`#livre/${l.id}`, ...Array.from({ length: dernierPas(l) + 1 }, (_, i) => `#lire/${l.id}/${i}`)])];
+export const ECRANS = ['#aujourdhui', '#livres', '#reviser', '#carnet', '#progres', '#reglages', ...LIVRES.flatMap((l) => [`#livre/${l.id}`, ...Array.from({ length: dernierPas(l) + 1 }, (_, i) => `#lire/${l.id}/${i}`)])];
 export const TAILLES = [
   { width: 320, height: 640 },
   { width: 390, height: 844 },

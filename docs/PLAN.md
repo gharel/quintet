@@ -22,12 +22,12 @@ Recherche rapide du 16 décembre 2026, sur des pages publiques ; les applis n’
 
 1. **Le schéma porte l’idée.** Il n’est pas décoratif : il doit se comprendre sans le texte.
 2. **Les limites du livre** ont leur propre écran, dans chaque résumé.
-3. **Retenir sans pression** : révision à 1, 3, 7, 21 et 60 jours, sans série à tenir, sans point ni notification.
+3. **Retenir sans pression** : révision à 1, 3, 7, 21 et 60 jours, sans notification ni relance (série, points et badges depuis la 0.4.0, un jour manqué ne coûte rien).
 4. **Passer à l’acte** : chaque résumé finit par une action à mettre dans le carnet.
 
 ## 4. Écrans
 
-Quatre onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Livres** (recherche, sujets), **Réviser**, **Carnet** (actions, idées gardées). La lecture est en plein écran, pas à pas : la phrase, les idées, les limites, les questions, l’action.
+Cinq onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Livres** (recherche, sujets), **Réviser**, **Carnet** (actions, idées gardées), **Progrès** (graphique, série, badges, historique). La lecture est en plein écran, pas à pas : la phrase, les idées, les limites, les questions, l’action.
 
 ## 5. Contenu
 

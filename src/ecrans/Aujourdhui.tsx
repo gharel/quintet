@@ -1,5 +1,7 @@
 import { BoutonGarder, Couverture, Tuile } from '../app/composants';
 import { cartesDues, etat, maintenant } from '../app/etat';
+import { Icone } from '../app/icones';
+import { niveau, serie } from '../domaine/jeu.ts';
 import { aLire, dernierPas, ideeDuJour, minutes, nomCourt } from '../domaine/lecture.ts';
 import { cle } from '../domaine/sauvegarde.ts';
 import type { Livre } from '../domaine/types.ts';
@@ -61,6 +63,8 @@ export function Aujourdhui() {
   const reste = LIVRES.filter((l) => !lus[l.id] && l !== enCours && l !== suivant);
   const { livre, rang } = ideeDuJour(LIVRES, new Date(maintenant.value));
   const idee = livre.idees[rang];
+  const jours = serie(etat.value, maintenant.value).actuelle;
+  const niv = niveau(etat.value);
   return (
     <>
       <h1 tabIndex={-1}>Aujourd’hui</h1>
@@ -76,6 +80,15 @@ export function Aujourdhui() {
             Réviser
           </a>
         </section>
+      )}
+      {niv.points > 0 && (
+        <a class="ligne entre bilan" href="#progres">
+          <span>
+            <b>{jours ? `Série de ${jours} ${jours > 1 ? 'jours' : 'jour'}` : 'Vos progrès'}</b>
+            <span class="pt att">{`Niveau ${niv.rang}, ${niv.nom}. ${niv.points} ${niv.points > 1 ? 'points' : 'point'}.`}</span>
+          </span>
+          <Icone nom="droite" />
+        </a>
       )}
       {suivant && dernierLu !== undefined && <Depart l={suivant} premier={false} />}
       {idee && (

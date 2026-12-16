@@ -3,10 +3,11 @@ import { Aujourdhui } from '../ecrans/Aujourdhui';
 import { Carnet } from '../ecrans/Carnet';
 import { Lecteur } from '../ecrans/Lecteur';
 import { Fiche, Livres } from '../ecrans/Livres';
+import { Progres } from '../ecrans/Progres';
 import { Reglages } from '../ecrans/Reglages';
 import { Reviser } from '../ecrans/Reviser';
 import { BoutonInstaller, BoutonTheme, LienPerso } from './boutons';
-import { cartesDues, route } from './etat';
+import { annonce, cartesDues, route } from './etat';
 import { Icone, SpriteIcones } from './icones';
 import { BandeauMaj } from './MiseAJour';
 import { ONGLETS, type Route } from './routage';
@@ -25,6 +26,8 @@ function Ecran({ r }: { r: Route }) {
       return <Reviser />;
     case 'carnet':
       return <Carnet />;
+    case 'progres':
+      return <Progres />;
     case 'reglages':
       return <Reglages />;
   }
@@ -78,6 +81,26 @@ function Entete({ r }: { r: Route }) {
   );
 }
 
+/** Points, niveau, badges gagnés : message bref, jamais devant un bouton. Le détail reste dans Progrès. */
+function Annonce() {
+  const l = annonce.value;
+  useEffect(() => {
+    if (!l.length) return;
+    const t = setTimeout(() => (annonce.value = []), 5000);
+    return () => clearTimeout(t);
+  }, [l]);
+  return (
+    <div class="annonce" role="status">
+      {l.length > 0 && (
+        <p>
+          <Icone nom="medaille" />
+          <span>{l.join('. ')}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Position de défilement de chaque entrée de l’historique, retrouvée au retour arrière. */
 const positions = new Map<number, number>();
 let indice = 0;
@@ -122,6 +145,7 @@ export function Coque() {
       <main id="contenu" tabIndex={-1}>
         <Ecran r={r} />
       </main>
+      <Annonce />
     </>
   );
 }

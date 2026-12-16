@@ -25,8 +25,13 @@ test('iPhone : boutons principaux visibles sans défiler', async ({ page }) => {
     await expect(page.getByRole('link', { name: 'Lire le résumé' })).toBeInViewport({ ratio: 1 });
   }
   await aller(page, '#reviser');
-  await page.getByRole('button', { name: 'Voir la réponse' }).tap();
-  for (const name of ['À revoir', 'Je savais']) await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.choix button').last()).toBeInViewport({ ratio: 0.9 });
+  await page.getByRole('button', { name: 'Je ne sais pas' }).tap();
+  await expect(page.locator('.verdict')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeInViewport({ ratio: 1 });
+  await aller(page, '#progres');
+  await page.locator('.jour-barre').nth(13).tap();
+  await expect(page.locator('.bulle')).toBeVisible();
 });
 
 test('iPhone : lecture au doigt', async ({ page }) => {
@@ -36,5 +41,5 @@ test('iPhone : lecture au doigt', async ({ page }) => {
   await page.getByRole('button', { name: 'Garder cette idée' }).tap();
   await expect(page.getByRole('button', { name: 'Garder cette idée' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Suivant' }).tap();
-  await expect(page.getByText('Idée 2 sur 9')).toBeVisible();
+  await expect(page.getByText('Idée 2 sur 6')).toBeVisible();
 });

@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.4.0 (17 décembre 2026)
+
+Idées condensées, réponses au choix, progrès (spec 004).
+
+- 55 idées au lieu de 87 : les idées voisines sont fusionnées. « Système 1, système 2 » passe de 23 à 12.
+- Révision : quatre réponses plausibles par question, « Je ne sais pas » et « J’ai deviné ».
+- Nouvel onglet Progrès : livres lus par jour, historique, série, niveaux et badges.
+- Les signets et les révisions des idées fusionnées sont conservés.
+
 ## 0.3.0 (16 décembre 2026)
 
 Nombre d’idées propre à chaque livre (spec 003).

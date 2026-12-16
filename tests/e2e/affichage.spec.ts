@@ -25,9 +25,9 @@ for (const colorScheme of ['light', 'dark'] as const)
         expect(await violationsAxe(page), e).toEqual([]);
       }
       await aller(page, '#reviser');
-      await page.getByRole('button', { name: 'Voir la réponse' }).click();
+      await page.getByRole('button', { name: 'Je ne sais pas' }).click();
       expect(await violationsAxe(page), 'réponse').toEqual([]);
-      await aller(page, '#lire/cnv/11');
+      await aller(page, '#lire/cnv/7');
       await page.getByRole('button', { name: 'Tu es distrait' }).click();
       expect(await violationsAxe(page), 'quiz répondu').toEqual([]);
     });

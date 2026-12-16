@@ -1,5 +1,6 @@
 // État de l’application : progression gardée sur l’appareil, écran affiché, heure courante.
 import { computed, signal } from '@preact/signals';
+import { gains } from '../domaine/jeu.ts';
 import { aRevoir, ETAT_INITIAL, lireEtat, type Etat } from '../domaine/sauvegarde.ts';
 import { LIVRES } from '../donnees/livres.ts';
 import { lireAncre, type Route } from './routage';
@@ -19,8 +20,15 @@ export const route = signal<Route>(lireAncre(location.hash));
 export const maintenant = signal(Date.now());
 export const cartesDues = computed(() => aRevoir(etat.value, maintenant.value));
 
-export function changer(p: Partial<Etat>): void {
-  etat.value = { ...etat.value, ...p };
+/** Points, niveau ou badges qui viennent d’être gagnés : affichés quelques secondes par la coque. */
+export const annonce = signal<string[]>([]);
+
+/** `muet` : pour un import, où rien n’est gagné. */
+export function changer(p: Partial<Etat>, muet = false): void {
+  const avant = etat.value;
+  etat.value = { ...avant, ...p };
+  const g = muet ? [] : gains(avant, etat.value, LIVRES, Date.now());
+  if (g.length) annonce.value = g;
   try {
     localStorage.setItem(CLE, JSON.stringify(etat.value));
   } catch {

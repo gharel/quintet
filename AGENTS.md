@@ -4,18 +4,19 @@ Consignes pour les agents de code et les humains. Produit : `docs/PLAN.md`. Fonc
 
 ## État
 
-16 décembre 2026 : maquette, nom et icône validés ; 0.1.0 codée (spec 001), dépôt public `gharel/quintet`, publiée sur gharel.github.io/quintet. Puis 0.2.0 : confort de lecture et guidage (spec 002). Puis 0.3.0 : nombre d’idées propre à chaque livre (spec 003).
+16 décembre 2026 : maquette, nom et icône validés ; 0.1.0 codée (spec 001), dépôt public `gharel/quintet`, publiée sur gharel.github.io/quintet. Puis 0.2.0 : confort de lecture et guidage (spec 002). Puis 0.3.0 : nombre d’idées propre à chaque livre (spec 003). Puis 0.4.0 : idées condensées, réponses au choix, écran Progrès (spec 004).
 
 ## Règles
 
 - **Contenu original** : reformuler les idées, ne jamais recopier une phrase du livre, ne jamais inventer une citation ou un chiffre. Pas de couverture d’éditeur.
-- **Nombre d’idées : celui du livre, jamais un nombre fixe.** Ni diluer un livre court, ni tronquer un livre riche. Avant d’ajouter ou de revoir un livre, suivre `docs/CONTENU.md` (méthode, seuils, inventaire à compléter).
+- **Nombre d’idées : celui du livre, jamais un nombre fixe.** Condenser : fusionner les idées voisines, sans diluer ni perdre un sujet. Avant d’ajouter ou de revoir un livre, suivre `docs/CONTENU.md` (méthode, seuils, inventaire à compléter).
 - **Un livre** = ses idées, les limites, une action, une question pour 5 idées et 2 au moins (vérifié par `tests/donnees`). Une idée = un titre qui affirme, 60 mots au plus, un schéma, une question de révision.
 - **Schéma** : il explique l’idée à lui seul. Reprendre un type existant de `src/schemas/Schema.tsx` ; n’en créer un que si aucun ne convient.
 - **Limites** : toujours présentes et précises (preuves faibles, public visé, contexte daté).
 - **Relecture** : `relu: true` seulement quand une personne qui connaît le livre a validé le résumé. Sans cela, la fiche dit qu’il n’est pas relu ; ne pas retirer cette mention.
 - **Identifiants** : l’`id` d’un livre et le numéro `k` de chaque idée servent de clés aux données des utilisateurs. Ne jamais les changer ni les réutiliser ; l’ordre des idées, lui, est libre.
-- **Pas de pression** : ni série de jours, ni points, ni notification, ni relance.
+- **Jeu, sans pression** (demandé le 17 décembre 2026, remplace « ni série ni points ») : série, points, niveaux et badges dans Progrès. Un jour manqué ne casse pas la série. Toujours ni notification, ni relance, ni perte de points, ni reproche.
+- **Révision** : chaque idée a une bonne réponse et trois fausses, plausibles (règles : `docs/CONTENU.md`).
 - **Données personnelles** : sur l’appareil seulement ; aucun service tiers.
 - **Design** : `perso/design.md`, socle copié sans modification, Inter, marque vert fougère (teinte 137). Une couleur par sujet, toujours avec son nom.
 - **Icône** : `docs/identite/quintet.svg`, une seule source (copiée dans `public/favicon.svg`).

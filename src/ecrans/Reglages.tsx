@@ -30,7 +30,7 @@ export function Reglages() {
       <h1 tabIndex={-1}>Réglages</h1>
       <section class="pile">
         <h2>Vos données</h2>
-        <p>Vos lectures, vos révisions et votre carnet restent sur cet appareil.</p>
+        <p>Vos lectures, vos révisions, vos progrès et votre carnet restent sur cet appareil.</p>
         <div class="ligne">
           <button type="button" class="ui-btn ui-btn--outline" onClick={exporter}>
             Exporter
@@ -70,12 +70,12 @@ export function Reglages() {
       {aImporter && (
         <Confirmation
           titre="Importer ce fichier ?"
-          texte="Vos lectures, vos révisions et votre carnet seront remplacés par ceux du fichier."
+          texte="Vos lectures, vos révisions, vos progrès et votre carnet seront remplacés par ceux du fichier."
           action="Remplacer"
           destructive={false}
           onNon={() => setAImporter(null)}
           onOui={() => {
-            changer(aImporter);
+            changer(aImporter, true);
             setAImporter(null);
             setMessage('Données importées.');
           }}
@@ -84,7 +84,7 @@ export function Reglages() {
       {aEffacer && (
         <Confirmation
           titre="Tout effacer ?"
-          texte="Vos lectures, vos révisions et votre carnet seront effacés de cet appareil."
+          texte="Vos lectures, vos révisions, vos progrès et votre carnet seront effacés de cet appareil."
           action="Effacer"
           onNon={() => setAEffacer(false)}
           onOui={() => {

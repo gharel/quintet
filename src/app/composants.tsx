@@ -56,6 +56,25 @@ export function Couverture({ l, lue = false }: { l: Livre; lue?: boolean }) {
   );
 }
 
+/** Réponses au choix : après un choix, la bonne et l’erreur éventuelle sont marquées. Partagé par le quiz et la révision. */
+export function Choix({ reponses, ok, choix, setChoix }: { reponses: readonly string[]; ok: number; choix: number | null; setChoix: (c: number) => void }) {
+  return (
+    <div class="choix">
+      {reponses.map((r, i) => {
+        const bon = choix !== null && i === ok;
+        const faux = choix === i && i !== ok;
+        return (
+          <button key={r} type="button" class={bon ? 'bon' : faux ? 'faux' : ''} aria-disabled={choix !== null} aria-pressed={choix === i} onClick={() => choix === null && setChoix(i)}>
+            <span>{r}</span>
+            {bon && <Icone nom="coche" />}
+            {faux && <Icone nom="croix" />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function Tuile({ l }: { l: Livre }) {
   return (
     <a class="livre" href={`#livre/${l.id}`}>

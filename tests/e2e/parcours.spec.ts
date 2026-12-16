@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { LIVRES } from '../../src/donnees/livres';
 import { aller, expect, ouvrir, REMPLI, test } from './outils';
 
 test('du premier livre à la révision du lendemain', async ({ page }) => {
@@ -18,14 +19,14 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await page.getByRole('button', { name: 'Garder cette idée' }).click();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByText('Idée 2 sur 23')).toBeVisible();
+  await expect(page.getByText('Idée 2 sur 12')).toBeVisible();
 
   // Interrompu, puis repris au même endroit.
   await page.keyboard.press('Escape');
   await page.reload();
   await page.getByRole('link', { name: 'Reprendre la lecture' }).click();
-  await expect(page.getByText('Idée 2 sur 23')).toBeVisible();
-  for (let i = 0; i < 22; i++) await page.getByRole('button', { name: 'Suivant' }).click();
+  await expect(page.getByText('Idée 2 sur 12')).toBeVisible();
+  for (let i = 0; i < 11; i++) await page.getByRole('button', { name: 'Suivant' }).click();
   await page.getByRole('button', { name: 'Passer au quiz' }).click();
   await expect(page.getByRole('button', { name: 'Passer' })).toBeVisible();
   await page.getByRole('button', { name: 'L’aversion à la perte' }).click();
@@ -38,6 +39,7 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await page.getByRole('button', { name: 'Ajouter à mon carnet' }).click();
   await page.getByRole('button', { name: 'Terminer' }).click();
   await expect(page.getByRole('link', { name: 'Relire le résumé' })).toBeVisible();
+  await expect(page.locator('.annonce')).toContainText('+20 points. Badge : Premier livre');
   await expect(page.getByText('Ses idées reviennent dans Réviser demain.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'À lire ensuite' })).toBeVisible();
 
@@ -50,23 +52,38 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   // Le lendemain.
   await page.clock.setFixedTime(new Date(2026, 11, 17, 8));
   await page.reload();
-  for (const bouton of ['Je savais', 'À revoir', 'Je savais', 'Je savais', 'Je savais']) {
-    await page.getByRole('button', { name: 'Voir la réponse' }).click();
-    await page.getByRole('button', { name: bouton }).click();
+  // Les cinq premières idées : une erreur, un oubli, une réponse devinée, deux justes.
+  const idees = LIVRES.find((l) => l.id === 'systemes')?.idees ?? [];
+  for (const [n, geste] of ['faux', 'passe', 'devine', 'juste', 'juste'].entries()) {
+    const r = idees[n]?.r ?? ['', ''];
+    await expect(page.locator('.choix button')).toHaveCount(4);
+    if (geste === 'passe') await page.getByRole('button', { name: 'Je ne sais pas' }).click();
+    else await page.getByRole('button', { name: geste === 'faux' ? r[1] : r[0], exact: true }).click();
+    await expect(page.locator('.verdict')).toContainText(geste === 'faux' ? 'Non, c’est' : geste === 'passe' ? 'La réponse' : 'Oui.');
+    await page.getByRole('button', { name: geste === 'devine' ? 'J’ai deviné' : 'Continuer' }).click();
   }
+  await expect(page.getByText('2 sur 5. Série de 2 jours.')).toBeVisible();
   await expect(page.getByText('5 idées revues. Prochaine idée demain.')).toBeVisible();
+  await page.getByRole('link', { name: 'Voir mes progrès' }).click();
+  await expect(page.getByText('5 idées revues, 2 bonnes réponses')).toBeVisible();
+  await expect(page.getByText('27 points')).toBeVisible();
+  await expect(page.locator('.jour-barre i')).toHaveCount(1);
+  await page.locator('.jour-barre').nth(12).hover();
+  await expect(page.locator('.bulle')).toHaveText('1 livremercredi 16 décembre');
+  await page.getByRole('button', { name: '30 jours' }).click();
+  await expect(page.locator('.jour-barre')).toHaveCount(30);
   await page.getByRole('link', { name: 'Carnet' }).click();
   await expect(page.getByRole('checkbox')).toBeChecked();
 });
 
 test('livre lu avant l’ajout d’idées : signalé, puis complété par une relecture', async ({ page }) => {
-  const cartes = Object.fromEntries([0, 1, 2, 3, 4].map((k) => [`equipe:${k}`, { n: 0, du: 4e12 }]));
+  const cartes = Object.fromEntries([0, 1, 2, 3].map((k) => [`equipe:${k}`, { n: 0, du: 4e12 }]));
   await ouvrir(page, '#livre/equipe', { lus: { equipe: 1 }, cartes });
-  await expect(page.getByText('Depuis, 1 idée a été ajoutée : relisez le résumé pour la réviser.')).toBeVisible();
-  await aller(page, '#lire/equipe/10');
+  await expect(page.getByText('Depuis, 2 idées ont été ajoutées : relisez le résumé pour les réviser.')).toBeVisible();
+  await aller(page, '#lire/equipe/9');
   await page.getByRole('button', { name: 'Terminer' }).click();
   await expect(page.getByText('Résumé lu.')).toBeVisible();
-  await expect(page.getByText('a été ajoutée')).toHaveCount(0);
+  await expect(page.getByText('ajoutées')).toHaveCount(0);
 });
 
 test('carnet : retirer puis annuler', async ({ page }) => {
@@ -117,7 +134,7 @@ test('schéma à curseur', async ({ page }) => {
   await page.getByRole('slider').focus();
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByText('Après 364 jours')).toBeVisible();
-  await expect(page.getByText('Idée 1 sur 13')).toBeVisible();
+  await expect(page.getByText('Idée 1 sur 8')).toBeVisible();
 });
 
 test('thème choisi gardé, adresse inconnue sans erreur', async ({ page }) => {
@@ -138,5 +155,5 @@ test('fonctionne hors ligne après la première visite', async ({ page, context 
   await context.setOffline(true);
   await page.reload();
   await aller(page, '#lire/equipe/1');
-  await expect(page.getByRole('heading', { level: 1, name: 'Cinq problèmes empilés' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Tout commence par la confiance' })).toBeVisible();
 });

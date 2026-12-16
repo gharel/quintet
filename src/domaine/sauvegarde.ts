@@ -15,8 +15,18 @@ export interface Etat {
   garde: string[];
   cartes: Record<string, Carte>;
   actions: { id: string; fait: boolean }[];
+  /** Toutes les lectures finies, relectures comprises : livre et date. */
+  lectures: [string, number][];
+  /** Idées révisées par jour (« 2026-12-17 ») : nombre, dont réponses justes. */
+  revues: Record<string, [number, number]>;
 }
-export const ETAT_INITIAL: Etat = { lus: {}, pos: {}, garde: [], cartes: {}, actions: [] };
+export const ETAT_INITIAL: Etat = { lus: {}, pos: {}, garde: [], cartes: {}, actions: [], lectures: [], revues: {} };
+
+/** Jour local d’une date, « 2026-12-17 ». */
+export function jourDe(date: number): string {
+  const d = new Date(date);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 export const PALIERS = [1, 3, 7, 21, 60] as const;
 
@@ -62,18 +72,28 @@ export function juger(c: Carte, su: boolean, maintenant: number): Carte {
   return { n: palier(c, su), du: dansJours(delai(c, su), maintenant) };
 }
 
+/** Une réponse en révision : la carte change de date, le jour compte une idée de plus. */
+export function reviser(e: Etat, k: string, su: boolean, maintenant: number): Etat {
+  const c = e.cartes[k];
+  if (!c) return e;
+  const jour = jourDe(maintenant);
+  const [n, justes] = e.revues[jour] ?? [0, 0];
+  return { ...e, cartes: { ...e.cartes, [k]: juger(c, su, maintenant) }, revues: { ...e.revues, [jour]: [n + 1, justes + (su ? 1 : 0)] } };
+}
+
 /** Idées absentes de la révision : toutes avant la lecture, celles ajoutées au résumé après. */
 export const pasEnRevision = (e: Etat, l: Livre): Idee[] => l.idees.filter((i) => !e.cartes[cle(l, i)]);
 
 /** Nouvelles idées par jour : un livre long ne remplit pas la révision du lendemain. */
 export const PAR_JOUR = 5;
 
-/** Livre fini : ses idées entrent en révision dès le lendemain, PAR_JOUR à la fois. Une relecture n’ajoute que celles qui manquent. */
+/** Livre fini : ses idées entrent en révision dès le lendemain, PAR_JOUR à la fois. Une relecture n’ajoute que celles qui manquent, et compte une fois par jour. */
 export function finir(e: Etat, l: Livre, maintenant: number): Etat {
   const manquent = pasEnRevision(e, l);
-  if (e.lus[l.id] && !manquent.length) return e;
+  const dejaCompte = e.lectures.some(([id, le]) => id === l.id && jourDe(le) === jourDe(maintenant));
+  if (e.lus[l.id] && !manquent.length && dejaCompte) return e;
   const nouvelles = Object.fromEntries(manquent.map((i, n) => [cle(l, i), { n: 0, du: dansJours(1 + Math.floor(n / PAR_JOUR), maintenant) }]));
-  return { ...e, lus: { ...e.lus, [l.id]: e.lus[l.id] ?? maintenant }, pos: sans(e.pos, l.id), cartes: { ...nouvelles, ...e.cartes } };
+  return { ...e, lus: { ...e.lus, [l.id]: e.lus[l.id] ?? maintenant }, pos: sans(e.pos, l.id), cartes: { ...nouvelles, ...e.cartes }, lectures: dejaCompte ? e.lectures : [...e.lectures, [l.id, maintenant]] };
 }
 
 const sans = <T>(o: Record<string, T>, k: string): Record<string, T> => Object.fromEntries(Object.entries(o).filter(([c]) => c !== k));
@@ -88,24 +108,31 @@ const MAX_DATE = 8e15;
 export function lireEtat(brut: unknown, livres: readonly Livre[]): Etat {
   const b = objet(brut);
   const ids = new Map(livres.map((l) => [l.id, l]));
-  const cles = new Set(livres.flatMap((l) => l.idees.map((i) => cle(l, i))));
-  const garde = Array.isArray(b['garde']) ? b['garde'].filter((k): k is string => typeof k === 'string' && cles.has(k)) : [];
+  // Clé enregistrée vers clé actuelle : une idée fusionnée renvoie à celle qui l’a absorbée.
+  const cles = new Map(livres.flatMap((l) => l.idees.flatMap((i) => [i.k, ...(i.absorbe ?? [])].map((k): [string, string] => [`${l.id}:${k}`, cle(l, i)]))));
+  const garde = Array.isArray(b['garde']) ? b['garde'].flatMap((k) => (typeof k === 'string' ? (cles.get(k) ?? []) : [])) : [];
+  const cartes: Record<string, Carte> = {};
+  for (const [k, v] of Object.entries(objet(b['cartes']))) {
+    const { n, du } = objet(v);
+    const c = cles.get(k);
+    if (!c || !nombre(n, 0, PALIERS.length - 1) || !Number.isInteger(n) || !nombre(du, 0, MAX_DATE)) continue;
+    // Deux cartes fusionnées : la moins avancée l’emporte.
+    const la = cartes[c];
+    if (!la || n < la.n || (n === la.n && du < la.du)) cartes[c] = { n, du };
+  }
+  const lus = Object.fromEntries(Object.entries(objet(b['lus'])).filter((x): x is [string, number] => ids.has(x[0]) && nombre(x[1], 1, MAX_DATE)));
   const vus = new Set<string>();
   return {
-    lus: Object.fromEntries(Object.entries(objet(b['lus'])).filter((x): x is [string, number] => ids.has(x[0]) && nombre(x[1], 1, MAX_DATE))),
+    lus,
+    // Un pas au-delà de la fin vient d’un résumé plus long, condensé depuis : reprise à la dernière idée.
     pos: Object.fromEntries(
-      Object.entries(objet(b['pos'])).filter((x): x is [string, number] => {
-        const l = ids.get(x[0]);
-        return l !== undefined && Number.isInteger(x[1]) && nombre(x[1], 1, dernierPas(l) - 1);
+      Object.entries(objet(b['pos'])).flatMap(([id, v]) => {
+        const l = ids.get(id);
+        return l && Number.isInteger(v) && nombre(v, 1, 99) ? [[id, v < dernierPas(l) ? v : l.idees.length]] : [];
       }),
     ),
     garde: [...new Set(garde)],
-    cartes: Object.fromEntries(
-      Object.entries(objet(b['cartes'])).flatMap(([k, v]) => {
-        const { n, du } = objet(v);
-        return cles.has(k) && Number.isInteger(n) && nombre(n, 0, PALIERS.length - 1) && nombre(du, 0, MAX_DATE) ? [[k, { n, du }]] : [];
-      }),
-    ),
+    cartes,
     actions: Array.isArray(b['actions'])
       ? b['actions'].flatMap((a: unknown) => {
           const { id, fait } = objet(a);
@@ -114,6 +141,17 @@ export function lireEtat(brut: unknown, livres: readonly Livre[]): Etat {
           return [{ id, fait: fait === true }];
         })
       : [],
+    // Avant la 0.4.0, seule la première lecture de chaque livre était gardée.
+    lectures: Array.isArray(b['lectures'])
+      ? b['lectures'].flatMap((x: unknown): [string, number][] => (Array.isArray(x) && typeof x[0] === 'string' && ids.has(x[0]) && nombre(x[1], 1, MAX_DATE) ? [[x[0], x[1]]] : []))
+      : Object.entries(lus),
+    revues: Object.fromEntries(
+      Object.entries(objet(b['revues'])).flatMap(([jour, v]): [string, [number, number]][] => {
+        if (!/^\d{4}-\d\d-\d\d$/.test(jour) || Number.isNaN(Date.parse(jour)) || !Array.isArray(v)) return [];
+        const [n, justes] = v as unknown[];
+        return Number.isInteger(n) && nombre(n, 1, 1e5) && Number.isInteger(justes) && nombre(justes, 0, n) ? [[jour, [n, justes]]] : [];
+      }),
+    ),
   };
 }
 

@@ -55,6 +55,16 @@ export function aLire(livres: readonly Livre[], e: { lus: Record<string, number>
   return [...l.filter((x) => x.theme === sujet), ...l.filter((x) => x.theme !== sujet)];
 }
 
+/** Copie mélangée (Fisher-Yates). `hasard` : nombre de 0 à 1 exclu. */
+export function melanger<T>(l: readonly T[], hasard: () => number): T[] {
+  const r = [...l];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(hasard() * (i + 1));
+    [r[i], r[j]] = [r[j] as T, r[i] as T];
+  }
+  return r;
+}
+
 const pgcd = (a: number, b: number): number => (b ? pgcd(b, a % b) : a);
 
 /** Une idée par jour, toujours la même pour un jour donné. Grand pas, premier avec le total : toutes passent, sans deux idées du même livre de suite. */

@@ -4,7 +4,7 @@ import type { Livre } from '../domaine/types.ts';
 import { livre } from '../donnees/livres.ts';
 
 export type Route =
-  | { ecran: 'aujourdhui' | 'livres' | 'reviser' | 'carnet' | 'reglages' }
+  | { ecran: 'aujourdhui' | 'livres' | 'reviser' | 'carnet' | 'progres' | 'reglages' }
   | { ecran: 'livre'; livre: Livre }
   | { ecran: 'lire'; livre: Livre; pas: number };
 
@@ -13,6 +13,7 @@ export const ONGLETS = [
   { id: 'livres', nom: 'Livres', icone: 'livres' },
   { id: 'reviser', nom: 'Réviser', icone: 'revoir' },
   { id: 'carnet', nom: 'Carnet', icone: 'signet' },
+  { id: 'progres', nom: 'Progrès', icone: 'progres' },
 ] as const;
 
 /** Adresse inconnue : accueil. Livre inconnu : bibliothèque. */
@@ -22,6 +23,7 @@ export function lireAncre(hash: string): Route {
     case 'livres':
     case 'reviser':
     case 'carnet':
+    case 'progres':
     case 'reglages':
       return { ecran };
     case 'livre':

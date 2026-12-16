@@ -1,40 +1,47 @@
 # Combien d’idées par livre
 
-**Règle : un livre a autant d’idées qu’il en contient vraiment.** Aucun nombre n’est visé, ni 5, ni un autre. Un livre qui tient en 3 idées en a 3 ; un livre qui en porte 30 en a 30.
+**Règle : le plus petit nombre d’idées qui garde tout ce que le livre a d’important.** Aucun nombre n’est visé. Un livre qui tient en 3 idées en a 3. Un livre très riche en a davantage, mais il est condensé : un lecteur doit pouvoir s’en souvenir.
 
 ## Méthode, pour tout livre ajouté ou revu
 
 1. **Lister** toutes les idées du livre, chapitre par chapitre, avant d’écrire.
-2. **Garder** une idée si elle passe les trois questions :
-   - Est-elle **distincte** ? Retirée, il manquerait quelque chose qu’aucune autre idée ne dit.
-   - Est-elle **au livre** ? L’auteur la défend, ce n’est pas une anecdote ni une remarque en passant.
-   - **Change-t-elle** ce que le lecteur comprend ou fait ?
-3. **Fusionner** deux idées qui donneraient la même réponse à la question de révision, ou presque le même schéma.
+2. **Garder** une idée si l’auteur la défend vraiment, et si elle change ce que le lecteur comprend ou fait.
+3. **Fusionner** celles qui ont la même cause, le même remède ou la même leçon. Exemple : « petits nombres » et « retour à la moyenne » deviennent « Le hasard se déguise en cause ». L’idée fusionnée a une seule leçon ; les autres deviennent ses exemples.
 4. **Ne jamais diluer** : pas d’idée coupée en deux, pas d’exemple promu en idée, pas de vue d’ensemble qui répète les suivantes.
-5. **Ne jamais tronquer** : si le livre annonce une liste (7 habitudes, 5 dysfonctions), chaque élément se retrouve dans une idée.
-6. **Noter** le résultat dans le tableau ci-dessous, avec ce qui a été écarté et pourquoi.
+5. **Ne jamais perdre un sujet** : si le livre annonce une liste (7 habitudes, 5 dysfonctions), chaque élément se retrouve dans une idée.
+6. **Au-delà de 12 idées, recommencer l’étape 3.** Ce n’est pas une limite, c’est un signal : dépasser 12 se justifie dans l’inventaire.
+7. **Noter** le résultat dans l’inventaire, avec ce qui a été fusionné ou écarté.
 
 Un livre très riche reste un résumé : reformuler, choisir ses propres exemples, ne pas suivre le plan détaillé du livre (voir « Droit » dans `PLAN.md`).
 
+## Réponses de révision
+
+Chaque idée a quatre réponses (`r`) : la bonne en premier, puis trois fausses. L’appli les mélange.
+
+- **Plausibles** : une erreur que ferait quelqu’un qui a lu trop vite, une idée reçue, ou une autre idée du même livre.
+- **Fausses sans discussion** : si un lecteur peut défendre la réponse, la changer ou préciser la question.
+- **De même forme** : même construction et longueur proche. La bonne ne doit pas se repérer parce qu’elle est la plus longue ou la plus précise.
+- **Ni absurdes, ni pièges de mots**, ni « toutes les réponses ».
+
 ## Ce qui suit le nombre d’idées
 
-- **Plus de 12 idées** : les regrouper en parties (`partie` sur la première idée de chacune).
-- **Questions du quiz** : une pour 5 idées, arrondi au-dessus, et 2 au moins.
+- **Plus de 10 idées** : les regrouper en parties (`partie` sur la première idée de chacune).
+- **Questions du quiz** : au moins une pour 5 idées, et 2 au minimum.
 - **Révision** : 5 nouvelles idées par jour au plus après la lecture.
-- **Numéro `k`** : permanent. Une idée ajoutée prend le numéro suivant, où qu’elle soit placée. Le numéro d’une idée retirée n’est jamais réutilisé.
+- **Numéro `k`** : permanent, jamais réutilisé. Une idée ajoutée prend le numéro suivant. Une idée fusionnée est inscrite dans `absorbe` de celle qui la reprend, pour garder les révisions et les signets.
 - **Textes de l’appli** : ne jamais écrire un nombre d’idées fixe, le calculer.
 
 ## Inventaire
 
-Vérifié par `tests/donnees/livres.test.ts` : un livre absent ou un nombre faux bloque la publication.
+Vérifié par `tests/donnees/livres.test.ts` : un livre absent ou un nombre faux fait échouer les tests.
 
-| Livre | Idées | Écarté, et pourquoi |
+| Livre | Idées | Fusionné ou écarté |
 |---|---|---|
-| `habitudes` | 13 | Associer corvée et plaisir : un moyen du réglage « attirante ». Suivi sur un calendrier : un moyen de « Ne manquez jamais deux fois ». Talents et gènes : remarque annexe |
-| `sept` | 10 | Les 7 habitudes y sont. S’y ajoutent la poule aux œufs d’or, les trois stades et le compte de confiance. Changement de regard : déjà dans « Commencez par la fin » |
-| `gtd` | 10 | Dossiers datés et matériel de bureau : détails d’époque. Liste d’attente : une sortie du tri |
-| `deep` | 9 | Grands gestes et suivi des heures : des moyens de tenir son rythme. Rareté du travail profond : c’est la phrase du livre |
-| `equipe` | 6 | Les 5 dysfonctions, plus leur enchaînement. La fable : support du récit |
-| `candor` | 7 | Types de réunions et conseils d’embauche : application des mêmes idées |
-| `systemes` | 23 | Amorçage : expériences non retrouvées, cité dans les limites. Formules de la théorie des perspectives : trop techniques. Biais voisins : fusionnés |
-| `cnv` | 9 | Colère : cas particulier de « Un reproche s’entend de quatre façons ». Usage protecteur de la force : cité dans les limites |
+| `habitudes` | 8 | Retard des résultats, entourage, boucle, heure et lieu, bilan : repris dans l’idée voisine. Écarté : talents et gènes |
+| `sept` | 7 | Les 7 habitudes. Compte de confiance avec l’accord gagnant, autonomie avec la coopération, poule aux œufs d’or avec l’entretien |
+| `gtd` | 7 | Agenda avec le tri, projet avec le prochain geste, prise de hauteur avec le pourquoi. Écarté : matériel de bureau |
+| `deep` | 6 | Paraître occupé avec le travail de surface, heures planifiées avec le rythme, choix des outils avec les distractions |
+| `equipe` | 5 | Les 5 dysfonctions. L’enchaînement est expliqué avec la confiance |
+| `candor` | 5 | Trois conversations, rythmes de carrière et tête-à-tête en une idée. Écarté : embauche, types de réunions |
+| `systemes` | 12 | 11 idées fusionnées : aisance et halo, disponibilité, Linda, retour à la moyenne, règles simples, échec imaginé, dotation, coûts engagés, formulation, loupe. Écarté : amorçage (cité dans les limites) |
+| `cnv` | 5 | Sentiments avec l’observation, « je choisis » avec le besoin, quatre façons d’entendre avec l’écoute, merci avec les quatre temps |

@@ -7,5 +7,6 @@ Une fonctionnalité = un fichier `NNN-nom.md`, validé avant le code.
 | [001](001-application.md) | Application, lecture, révision, carnet | codée |
 | [002](002-confort-de-lecture.md) | Confort de lecture et guidage | codée |
 | [003](003-nombre-d-idees.md) | Nombre d’idées propre à chaque livre | codée |
+| [004](004-progres-et-reponses.md) | Idées condensées, réponses au choix, progrès | codée |
 
 Modèle : **Besoin**, **Ce que voit l’utilisateur**, **Règles**, **Hors périmètre**, **Critères d’acceptation** (vérifiables), **Statut**.

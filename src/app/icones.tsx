@@ -8,6 +8,13 @@ const TRACES = {
   droite: <path d="m9 18 6-6-6-6" />,
   coche: <path d="M20 6 9 17l-5-5" />,
   croix: <path d="M18 6 6 18M6 6l12 12" />,
+  progres: <path d="M5 20v-6M12 20V4M19 20V10" />,
+  medaille: (
+    <>
+      <circle cx="12" cy="8" r="6" />
+      <path d="M15.500 12.900 17 22l-5-3-5 3 1.500-9.100" />
+    </>
+  ),
   plus: <path d="M5 12h14M12 5v14" />,
   menu: (
     <>

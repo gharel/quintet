@@ -20,10 +20,10 @@ describe('révision', () => {
     const jours = systemes.idees.map((i) => e.cartes[`systemes:${i.k}`]?.du);
     expect(jours).toEqual(systemes.idees.map((_, n) => dansJours(1 + Math.floor(n / 5), SOIR)));
   });
-  it('un livre lu avant la 0.3.0 garde ses cartes ; le relire ajoute les idées nouvelles', () => {
-    const cartes = Object.fromEntries([0, 1, 2, 3, 4].map((k) => [`deep:${k}`, { n: 2, du: 5 }]));
+  it('un livre lu avant l’ajout d’idées garde ses cartes ; le relire ajoute les nouvelles', () => {
+    const cartes = Object.fromEntries([0, 1, 2, 4].map((k) => [`deep:${k}`, { n: 2, du: 5 }]));
     const avant = { ...ETAT_INITIAL, lus: { deep: 1 }, cartes };
-    expect(pasEnRevision(avant, deep)).toHaveLength(deep.idees.length - 5);
+    expect(pasEnRevision(avant, deep)).toHaveLength(deep.idees.length - 4);
     const e = finir(avant, deep, SOIR);
     expect(e.lus).toEqual({ deep: 1 });
     expect(e.cartes).toMatchObject(cartes);
@@ -34,7 +34,9 @@ describe('révision', () => {
   it('une relecture ne remet rien à zéro', () => {
     const e = finir(ETAT_INITIAL, deep, SOIR);
     const avance = { ...e, cartes: { ...e.cartes, 'deep:0': { n: 3, du: SOIR + 1e9 } } };
-    expect(finir(avance, deep, SOIR + 5e8)).toBe(avance);
+    expect(finir(avance, deep, SOIR + 1000)).toBe(avance);
+    const relu = finir(avance, deep, SOIR + 5e8);
+    expect(relu).toEqual({ ...avance, lectures: [['deep', SOIR], ['deep', SOIR + 5e8]] });
   });
   it('1, 3, 7, 21, 60 jours, puis reste à 60 ; un oubli revient à 1', () => {
     let c = { n: 0, du: SOIR };
@@ -61,18 +63,28 @@ describe('révision', () => {
 
 describe('sauvegarde', () => {
   it('export puis import rend le même état', () => {
-    const e = { ...finir(ETAT_INITIAL, deep, SOIR), pos: { gtd: 3 }, garde: ['deep:2'], actions: [{ id: 'deep', fait: true }] };
+    const e = { ...finir(ETAT_INITIAL, deep, SOIR), pos: { gtd: 3 }, garde: ['deep:2'], actions: [{ id: 'deep', fait: true }], revues: { '2026-12-16': [5, 3] as [number, number] } };
     expect(importerEtat(exporterEtat(e, '2026-12-16'), LIVRES)).toEqual(e);
+  });
+  it('idées fusionnées : signets et cartes suivent, la carte la moins avancée est gardée', () => {
+    const e = lireEtat(
+      { lus: { systemes: 5 }, pos: { gtd: 12 }, garde: ['systemes:17', 'systemes:3'], cartes: { 'systemes:3': { n: 3, du: 90 }, 'systemes:17': { n: 1, du: 50 }, 'systemes:19': { n: 1, du: 40 }, 'systemes:0': { n: 2, du: 7 } } },
+      LIVRES,
+    );
+    expect(e.garde).toEqual(['systemes:3']);
+    expect(e.cartes).toEqual({ 'systemes:3': { n: 1, du: 40 }, 'systemes:0': { n: 2, du: 7 } });
+    expect(e.lectures).toEqual([['systemes', 5]]);
+    expect(e.pos).toEqual({ gtd: livre('gtd')?.idees.length });
   });
   it('refuse un autre fichier', () => {
     for (const t of ['', '[]', 'null', '{"appli":"boussole","etat":{}}', '{"appli":"quintet"}']) expect(importerEtat(t, LIVRES)).toBeNull();
   });
   it('écarte ce qui est abîmé ou inconnu', () => {
     const e = lireEtat(
-      { lus: { deep: 'hier', inconnu: 5 }, pos: { gtd: 99, deep: 2.5 }, garde: ['deep:99', 'deep:1', 'deep:1', 4], cartes: { 'deep:0': { n: 9, du: 1 }, 'deep:1': null, '__proto__': {} }, actions: [{ id: 'deep' }, { id: 'deep', fait: true }, null] },
+      { lus: { deep: 'hier', inconnu: 5 }, pos: { gtd: 100, deep: 2.5 }, garde: ['deep:99', 'deep:1', 'deep:1', 4], cartes: { 'deep:0': { n: 9, du: 1 }, 'deep:1': null, '__proto__': {} }, actions: [{ id: 'deep' }, { id: 'deep', fait: true }, null], lectures: [['deep', 'x'], ['inconnu', 5], 3], revues: { hier: [1, 1], '2026-12-16': [2, 3], '2026-99-99': [1, 1] } },
       LIVRES,
     );
-    expect(e).toEqual({ lus: {}, pos: {}, garde: ['deep:1'], cartes: {}, actions: [{ id: 'deep', fait: false }] });
+    expect(e).toEqual({ lus: {}, pos: {}, garde: ['deep:1'], cartes: {}, actions: [{ id: 'deep', fait: false }], lectures: [], revues: {} });
     expect(lireEtat('n’importe quoi', LIVRES)).toEqual(ETAT_INITIAL);
   });
 });
@@ -84,7 +96,7 @@ describe('lecture', () => {
   });
   it('parties : toutes les idées, dans l’ordre', () => {
     for (const l of LIVRES) expect(parties(l).flatMap((p) => p.idees.map((x) => x.rang))).toEqual(l.idees.map((_, i) => i));
-    expect(parties(systemes)).toHaveLength(5);
+    expect(parties(systemes)).toHaveLength(4);
   });
   it('recherche sans accents, dans le désordre, avec le sujet', () => {
     expect(chercher(LIVRES, 'kahneman', '').map((l) => l.id)).toEqual(['systemes']);

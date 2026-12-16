@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { BoutonGarder, Couverture } from '../app/composants';
+import { BoutonGarder, Choix, Couverture } from '../app/composants';
 import { changer, etat } from '../app/etat';
 import { Icone } from '../app/icones';
 import { dernierPas, etapeDe, nomCourt, parties } from '../domaine/lecture.ts';
@@ -13,26 +13,14 @@ function aller(l: Livre, pas: number): void {
   location.replace(pas > dernierPas(l) ? `#livre/${l.id}` : `#lire/${l.id}/${pas}`);
 }
 
-type Choix = number | null;
+type Reponse = number | null;
 
-function Quiz({ q, rang, total, choix, setChoix }: { q: Question; rang: number; total: number; choix: Choix; setChoix: (c: Choix) => void }) {
+function Quiz({ q, rang, total, choix, setChoix }: { q: Question; rang: number; total: number; choix: Reponse; setChoix: (c: Reponse) => void }) {
   return (
     <div class="carte revue">
       <p class="sujet">{`Question ${rang + 1} sur ${total}`}</p>
       <h1 tabIndex={-1}>{q.q}</h1>
-      <div class="choix">
-        {q.r.map((r, i) => {
-          const bon = choix !== null && i === q.ok;
-          const faux = choix === i && i !== q.ok;
-          return (
-            <button key={r} type="button" class={bon ? 'bon' : faux ? 'faux' : ''} aria-disabled={choix !== null} aria-pressed={choix === i} onClick={() => choix === null && setChoix(i)}>
-              <span>{r}</span>
-              {bon && <Icone nom="coche" />}
-              {faux && <Icone nom="croix" />}
-            </button>
-          );
-        })}
-      </div>
+      <Choix reponses={q.r} ok={q.ok} choix={choix} setChoix={setChoix} />
       <p class="corps" role="status">
         {choix !== null && `${choix === q.ok ? 'Oui.' : `Non, c’est « ${q.r[q.ok] ?? ''} ».`} ${q.p}`}
       </p>
@@ -55,7 +43,7 @@ function Action({ l }: { l: Livre }) {
   );
 }
 
-function Pas({ l, pas, choix, setChoix }: { l: Livre; pas: number; choix: Choix; setChoix: (c: Choix) => void }) {
+function Pas({ l, pas, choix, setChoix }: { l: Livre; pas: number; choix: Reponse; setChoix: (c: Reponse) => void }) {
   const e = etapeDe(l, pas);
   if (e.genre === 'idee') {
     const i = l.idees[e.rang];
@@ -104,7 +92,7 @@ export function Lecteur({ l, pas }: { l: Livre; pas: number }) {
   const e = etapeDe(l, pas);
   const dernier = dernierPas(l);
   const idee = e.genre === 'idee' ? l.idees[e.rang] : undefined;
-  const [choix, setChoix] = useState<Choix>(null);
+  const [choix, setChoix] = useState<Reponse>(null);
   const sansReponse = e.genre === 'question' && choix === null;
 
   // Avant l’affichage : quitter aussitôt la carte ne doit pas perdre le pas atteint.

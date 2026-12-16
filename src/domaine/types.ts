@@ -28,13 +28,17 @@ export type DonneesSchema =
 export interface Idee {
   /** Numéro permanent, clé des révisions et du carnet : l’ordre de lecture peut changer, pas lui. Jamais réutilisé. */
   k: number;
-  /** Nom de la partie qui commence à cette idée (livres de plus de 12 idées). */
+  /** Nom de la partie qui commence à cette idée (livres de plus de 10 idées). */
   partie?: string;
+  /** Numéros des idées fusionnées dans celle-ci : leurs révisions et leurs signets lui reviennent. */
+  absorbe?: readonly number[];
   /** Titre, texte court, schéma, question de révision. */
   t: string;
   x: string;
   s: DonneesSchema;
   q: string;
+  /** Réponses proposées en révision : la bonne d’abord, puis trois fausses mais plausibles. */
+  r: readonly [string, string, string, string];
 }
 
 export interface Question {

@@ -1,6 +1,6 @@
 # 005 : Écouter les résumés
 
-**Statut** : à valider. Rédigée le 18 décembre 2026, rien n’est codé. Lot 3 du plan.
+**Statut** : validée le 18 décembre 2026, non codée. Lot 3 du plan.
 
 ## Besoin
 

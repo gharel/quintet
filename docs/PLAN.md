@@ -1,6 +1,6 @@
 # Plan : Quintet (résumés de livres visuels)
 
-Maquette, nom et icône validés le 16 décembre 2026. Lot 1 codé (specs 001 à 004), version 0.4.1 en ligne le 17 décembre 2026. Lot 2 en pause à la demande. Lot 3 (audio) : spec 005, à valider.
+Maquette, nom et icône validés le 16 décembre 2026. Lot 1 codé (specs 001 à 004), version 0.4.1 en ligne le 17 décembre 2026. Lot 2 en pause à la demande. Lot 3 (audio) : spec 005 validée le 18 décembre 2026, non codée.
 
 ## 1. Le produit
 
@@ -43,7 +43,7 @@ Cinq onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Liv
 |---|---|
 | 1 | **Fait (0.1.0 à 0.4.1).** Application installable et hors ligne, 8 livres (à relire), révision à choix, carnet, progrès et jeu, export et import des données |
 | 2 | Catalogue porté à 30 livres, par séries de 5 ou 6. **En pause** depuis le 17 décembre 2026 : ne pas proposer de liste de livres |
-| 3 | Version audio : MP3 générés à l’avance par l’outil voix d’Horizon. Spec `005-audio.md`, à valider, non codée |
+| 3 | Version audio : MP3 générés à l’avance par l’outil voix d’Horizon. Spec `005-audio.md`, validée, non codée |
 
 ## 7. Technique
 
@@ -64,5 +64,5 @@ Même pile que Boussole : Preact, TypeScript, Vite, PWA, Vitest, Playwright. Soc
 2. Vérification juridique sur les résumés.
 3. Essai sur un vrai iPhone 12 mini (révision à choix, graphique de Progrès, message des points).
 4. Recherche de marque déposée sur le nom.
-5. Validation de la spec 005 (audio) : voix, poids, part du texte lue.
+5. Spec 005 (audio) : choisir la voix et mesurer le poids au moment du codage.
 6. Choix des livres du lot 2, quand il reprendra.

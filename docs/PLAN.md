@@ -1,6 +1,6 @@
 # Plan : Quintet (résumés de livres visuels)
 
-Maquette, nom et icône validés le 16 décembre 2026 ; lot 1 codé (spec 001).
+Maquette, nom et icône validés le 16 décembre 2026. Lot 1 codé (specs 001 à 004), version 0.4.1 en ligne le 17 décembre 2026. Lot 2 en pause à la demande. Lot 3 (audio) : spec 005, à valider.
 
 ## 1. Le produit
 
@@ -33,6 +33,7 @@ Cinq onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Liv
 
 - **Textes originaux** : idées reformulées, aucune phrase reprise du livre, aucune couverture d’éditeur. Chaque fiche dit qu’elle ne remplace pas le livre.
 - **Droit** : les idées ne sont pas protégées, leur expression et le plan détaillé d’un livre peuvent l’être. C’est une règle générale rappelée de mémoire : les recherches n’ont donné aucune source fiable. **À vérifier avant de publier.**
+- **Taille** : 8 livres, 55 idées, de 5 à 12 par livre après condensation (0.4.0). Chaque idée a une question de révision à quatre réponses, trois fausses mais plausibles (0.4.1).
 - **Relecture** : les 8 résumés ont été écrits par l’IA à partir de sa connaissance des livres, sans le texte sous les yeux. Chacun porte le statut « à relire » tant qu’une personne qui connaît le livre ne l’a pas validé.
 - **Fabrication** : un livre = un objet de données. 12 types de schémas paramétrés (opposition, marches, tri, rythmes, cercles, boucle, quatre cases, pyramide, échelle, courbes, plus deux propres à une idée : ressenti des pertes, surfaces) et une courbe à curseur. Un nouveau livre ne demande presque jamais de nouveau code.
 
@@ -40,9 +41,9 @@ Cinq onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Liv
 
 | Lot | Contenu |
 |---|---|
-| 1 | Application installable et hors ligne, 8 livres relus, révision, carnet, export et import des données |
-| 2 | Catalogue porté à 30 livres, par séries de 5 ou 6 |
-| 3 | Version audio : MP3 générés à l’avance par l’outil voix d’Horizon |
+| 1 | **Fait (0.1.0 à 0.4.1).** Application installable et hors ligne, 8 livres (à relire), révision à choix, carnet, progrès et jeu, export et import des données |
+| 2 | Catalogue porté à 30 livres, par séries de 5 ou 6. **En pause** depuis le 17 décembre 2026 : ne pas proposer de liste de livres |
+| 3 | Version audio : MP3 générés à l’avance par l’outil voix d’Horizon. Spec `005-audio.md`, à valider, non codée |
 
 ## 7. Technique
 
@@ -61,4 +62,7 @@ Même pile que Boussole : Preact, TypeScript, Vite, PWA, Vitest, Playwright. Soc
 
 1. Relecture des 8 résumés par une personne qui connaît les livres.
 2. Vérification juridique sur les résumés.
-3. Choix des livres du lot 2.
+3. Essai sur un vrai iPhone 12 mini (révision à choix, graphique de Progrès, message des points).
+4. Recherche de marque déposée sur le nom.
+5. Validation de la spec 005 (audio) : voix, poids, part du texte lue.
+6. Choix des livres du lot 2, quand il reprendra.

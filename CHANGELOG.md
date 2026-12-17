@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.5.0 (18 décembre 2026)
+
+Schémas plus variés (spec 006).
+
+- Les étapes numérotées sont alignées, sans escalier.
+- Onze dessins nouveaux : frise, cases cochées, avant et après, bulles, iceberg, calendrier, balance, réserves, entonnoir, tableau de score, réseau. Seize idées en profitent.
+
 ## 0.4.1 (17 décembre 2026)
 
 - Révision et quiz plus exigeants : les questions partent de situations concrètes, et les fausses réponses sont des réflexes courants ou des idées voisines.

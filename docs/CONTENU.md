@@ -27,6 +27,35 @@ Chaque idée a quatre réponses (`r`) : la bonne en premier, puis trois fausses.
 - **Sans indice** : pas de « toujours », « jamais » ou « seul » qui trahit une fausse réponse, ni de mot de la question repris dans la bonne seulement.
 - **Ni absurdes, ni pièges de mots**, ni « toutes les réponses ».
 
+## Schémas
+
+Choisir le dessin qui dit l’idée à lui seul, et varier : dans un livre, pas plus de deux fois le même type si un autre convient. Types de `src/schemas/Schema.tsx` :
+
+| Type | Pour |
+|---|---|
+| `versus` | Deux façons opposées, en colonnes |
+| `avantapres` | Chaque élément transformé, ligne à ligne |
+| `bulles` | Deux manières de dire la même chose |
+| `flux` | Une question qui oriente vers deux voies |
+| `etapes` | Une suite numérotée, verticale |
+| `frise` | Une suite courte de mots brefs, sur une ligne |
+| `coches` | Un rituel ou une liste de contrôle |
+| `entonnoir` | Des filtres successifs jusqu’à un choix |
+| `cycle` | Une boucle qui revient au début |
+| `pyramide` | Des niveaux qui reposent sur une base |
+| `cercles` | Des zones emboîtées |
+| `iceberg` | Ce qui se voit et ce qui est caché dessous |
+| `matrice` | Deux critères croisés, quatre cases |
+| `spectre` | Une position entre deux extrêmes |
+| `balance` | Ce qu’on gagne face à ce qu’on perd |
+| `jauge` | Des réserves qui se vident et se rechargent |
+| `calendrier` | La régularité, jour après jour |
+| `rythmes` | Des façons de répartir le temps |
+| `courbes` | Une évolution dans le temps |
+| `score` | Un but commun que chacun alimente |
+| `reseau` | Qui est relié à qui |
+| `perte`, `aires`, `curseur` | Propres à une idée |
+
 ## Ce qui suit le nombre d’idées
 
 - **Plus de 10 idées** : les regrouper en parties (`partie` sur la première idée de chacune).

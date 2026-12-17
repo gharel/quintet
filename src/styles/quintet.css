@@ -162,7 +162,7 @@ main{padding:24px 16px calc(96px + env(safe-area-inset-bottom));max-width:1040px
 .versus li,.flux li{font-size:14px;line-height:1.35;padding:8px 0;border-top:1px solid color-mix(in oklab,currentColor 25%,transparent)}
 .flux .q{grid-column:1/-1;justify-self:center;text-align:center;font-weight:600;font-size:15px;padding:10px 16px;border:1.500px solid var(--t);border-radius:10px;background:var(--background)}
 .etapes{display:grid;gap:8px;width:100%;max-width:440px;margin:auto}
-.etapes li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;line-height:1.3;margin-left:calc(var(--k)*28%/max(1,var(--n) - 1));background:color-mix(in oklab,var(--t) 22%,var(--background))}
+.etapes li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;line-height:1.3;background:color-mix(in oklab,var(--t) 22%,var(--background))}
 .etapes b{color:var(--t);font-variant-numeric:tabular-nums}
 .etapes li:last-child{background:var(--t);color:var(--primary-foreground)}
 .etapes li:last-child b{color:inherit}
@@ -172,6 +172,35 @@ main{padding:24px 16px calc(96px + env(safe-area-inset-bottom));max-width:1040px
 .rythmes i{height:24px;border-radius:4px;background:linear-gradient(var(--t),var(--t)) bottom/100% 0 no-repeat color-mix(in oklab,var(--t) 20%,var(--background))}
 .rythmes .j1{background-size:100% 100%}.rythmes .jm{background-size:100% 7px}
 .rythmes .att{color:color-mix(in oklab,var(--foreground) 74%,transparent)}
+.sch .grand{font-size:22px;font-weight:700}
+.trait.fin{stroke-width:1.500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.coches{display:grid;gap:8px;width:100%;max-width:440px;margin:auto}
+.coches li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;line-height:1.3;background:color-mix(in oklab,var(--t) 22%,var(--background))}
+.coches svg{flex:none;width:24px;height:24px;border-radius:6px;background:var(--t)}
+.coches path,.calendrier path{fill:none;stroke:var(--primary-foreground);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.coches li:last-child{background:var(--t);color:var(--primary-foreground)}
+.coches li:last-child svg{background:var(--primary-foreground)}.coches li:last-child path{stroke:var(--t)}
+.avap{display:grid;gap:8px;width:100%;max-width:520px;margin:auto}
+.avap>div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:8px;font-size:14px;line-height:1.3;font-weight:500}
+.avap>div>span{padding:10px;border-radius:10px;background:color-mix(in oklab,var(--t) 22%,var(--background));overflow-wrap:break-word;hyphens:auto}
+.avap .fort{background:var(--t);color:var(--primary-foreground)}
+.avap .ent{font-weight:600;font-size:15px}.avap .ent>span{background:none;padding:0 2px}
+.avap svg{width:24px;fill:none;stroke:var(--t);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bulles{display:grid;gap:14px;width:100%;max-width:440px;margin:auto}
+.bulles figure{display:grid;gap:4px;max-width:85%;margin:0;justify-self:start}
+.bulles figure.fort{justify-self:end;text-align:right}
+.bulles figcaption{font-size:13px;font-weight:600;color:color-mix(in oklab,var(--foreground) 74%,transparent)}
+.bulles blockquote{margin:0;padding:12px 14px;border-radius:14px 14px 14px 4px;font-size:15px;line-height:1.35;font-weight:500;text-align:left;background:color-mix(in oklab,var(--t) 22%,var(--background))}
+.bulles .fort blockquote{border-radius:14px 14px 4px 14px;background:var(--t);color:var(--primary-foreground)}
+.calendrier{display:grid;gap:12px;width:100%;max-width:400px;margin:auto}
+.calendrier .jours,.calendrier .cases{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calendrier .jours{font-size:12px;text-align:center;color:color-mix(in oklab,var(--foreground) 74%,transparent)}
+.calendrier>div>p{font-size:14px;font-weight:600;margin-bottom:5px}
+.calendrier i{height:30px;border-radius:6px;display:grid;place-items:center}
+.calendrier .fait{background:var(--t)}.calendrier .vide{border:1.500px dashed color-mix(in oklab,var(--t) 55%,var(--background))}
+.calendrier svg{width:70%}
+.calendrier .att{color:color-mix(in oklab,var(--foreground) 74%,transparent)}
 .curseur{display:grid;gap:12px;width:100%;max-width:440px;margin:auto}
 .curseur .res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .curseur .res p{display:grid;font-size:14px}

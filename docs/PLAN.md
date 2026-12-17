@@ -35,7 +35,7 @@ Cinq onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Liv
 - **Droit** : les idées ne sont pas protégées, leur expression et le plan détaillé d’un livre peuvent l’être. C’est une règle générale rappelée de mémoire : les recherches n’ont donné aucune source fiable. **À vérifier avant de publier.**
 - **Taille** : 8 livres, 55 idées, de 5 à 12 par livre après condensation (0.4.0). Chaque idée a une question de révision à quatre réponses, trois fausses mais plausibles (0.4.1).
 - **Relecture** : les 8 résumés ont été écrits par l’IA à partir de sa connaissance des livres, sans le texte sous les yeux. Chacun porte le statut « à relire » tant qu’une personne qui connaît le livre ne l’a pas validé.
-- **Fabrication** : un livre = un objet de données. 12 types de schémas paramétrés (opposition, marches, tri, rythmes, cercles, boucle, quatre cases, pyramide, échelle, courbes, plus deux propres à une idée : ressenti des pertes, surfaces) et une courbe à curseur. Un nouveau livre ne demande presque jamais de nouveau code.
+- **Fabrication** : un livre = un objet de données. 24 types de schémas paramétrés (liste dans `CONTENU.md`), dont trois propres à une idée. Un nouveau livre ne demande presque jamais de nouveau code.
 
 ## 6. Lots
 

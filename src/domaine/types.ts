@@ -23,7 +23,26 @@ export type DonneesSchema =
   /** Deux semaines par ligne : 1 = journée, m = une heure, 0 = rien. */
   | { type: 'rythmes'; l: readonly (readonly [string, string])[] }
   | { type: 'courbes'; x: string; y: string; l: readonly { d: string; n: string; p: readonly [number, number]; fort?: number }[] }
-  | { type: 'curseur' | 'perte' | 'aires' };
+  | { type: 'curseur' | 'perte' | 'aires' }
+  /** Points numérotés sur une ligne (`frise`), rituel coché (`coches`), filtres successifs jusqu’à `fin` (`entonnoir`). */
+  | { type: 'frise' | 'coches'; n: readonly string[] }
+  | { type: 'entonnoir'; n: readonly string[]; fin: string }
+  /** Lignes appariées : a[i] devient b[i]. */
+  | { type: 'avantapres'; a: Colonne; b: Colonne }
+  /** Deux bulles [nom, parole] : la moins bonne, puis la meilleure. */
+  | { type: 'bulles'; a: readonly [string, string]; b: readonly [string, string] }
+  /** `h` : la partie visible ; `b` : ce qui est sous l’eau, du moins au plus profond. */
+  | { type: 'iceberg'; h: string; b: readonly string[] }
+  /** Trois semaines par ligne : 1 = fait, 0 = manqué. */
+  | { type: 'calendrier'; l: readonly (readonly [string, string])[] }
+  /** Deux plateaux ; `lourd` : celui qui descend. */
+  | { type: 'balance'; a: Colonne; b: Colonne; lourd: 'a' | 'b'; m: string }
+  /** Réserves [nom, niveau de 0 à 1]. */
+  | { type: 'jauge'; l: readonly (readonly [string, number])[]; m: string }
+  /** Un tableau commun (titre, valeur) que chaque élément de `l` alimente. */
+  | { type: 'score'; titre: string; v: string; l: readonly string[] }
+  /** À gauche, tout passe par `centre` ; à droite, tous reliés. */
+  | { type: 'reseau'; a: string; b: string; centre: string };
 
 export interface Idee {
   /** Numéro permanent, clé des révisions et du carnet : l’ordre de lecture peut changer, pas lui. Jamais réutilisé. */

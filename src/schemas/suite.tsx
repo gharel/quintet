@@ -41,14 +41,14 @@ function Venn({ s }: { s: De<'venn'> }) {
   const id = useId();
   const trois = s.e.length > 2;
   const c = trois
-    ? ([[112, 86, 70], [208, 86, 70], [160, 166, 70]] as const)
+    ? ([[124, 92, 78], [196, 92, 78], [160, 152, 78]] as const)
     : ([[112, 100, 90], [208, 100, 90]] as const);
   const libelles = trois
-    ? ([[84, 62], [236, 62], [160, 204]] as const)
+    ? ([[82, 64], [238, 64], [160, 208]] as const)
     : ([[66, 100], [254, 100]] as const);
-  const [m0, m1] = trois ? [160, 118] : [160, 100];
+  const [m0, m1] = trois ? [160, 114] : [160, 100];
   return (
-    <Dessin h={trois ? 244 : 200} titre={`Ensembles qui se recoupent : ${s.e.map(plat).join(', ')}. Zone commune : ${plat(s.m)}`}>
+    <Dessin h={trois ? 234 : 200} titre={`Ensembles qui se recoupent : ${s.e.map(plat).join(', ')}. Zone commune : ${plat(s.m)}`}>
       <defs>
         {c.slice(1).map(([x, y, r], i) => (
           <clipPath key={i} id={`${id}-${i}`}>
@@ -112,7 +112,7 @@ const Levier = ({ s }: { s: De<'levier'> }) => (
       <Txt x={58} y={52} t={s.effort} />
     </Ap>
     <Ap i={1}>
-      <Txt x={276} y={12} t={s.charge} c="gras" />
+      <Txt x={316} y={s.charge.includes("|") ? 18 : 12} t={s.charge} a="end" c="gras" />
     </Ap>
     <Ap i={2}>
       <Txt x={130} y={174} t={s.m} c="axe" />

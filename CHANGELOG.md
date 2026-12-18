@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.8.0 (18 décembre 2026)
+
+Cinq livres par sujet (spec 010).
+
+- 17 livres ajoutés, 35 en tout. Développement personnel : Osez réussir !, Vivre, Découvrir un sens à sa vie. Productivité : L’essentialisme, 4000 semaines, The ONE Thing. Management : La vérité sur ce qui nous motive, High Output Management, De la performance à l’excellence. Décision : Nudge, Le Cygne noir, Thinking in Bets, Superforecasting. Communication : Influence et manipulation, Comment se faire des amis, Conversations cruciales, Comment réussir une négociation. Résumés à relire.
+- Le dessin à trois ensembles agrandit leur zone commune.
+
 ## 0.7.0 (18 décembre 2026)
 
 Catégorie Apprendre (spec 009).

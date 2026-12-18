@@ -102,7 +102,7 @@ describe('lecture', () => {
     expect(chercher(LIVRES, 'kahneman', '').map((l) => l.id)).toEqual(['systemes']);
     expect(chercher(LIVRES, 'reussir organiser', '').map((l) => l.id)).toEqual(['gtd']);
     expect(chercher(LIVRES, "l'urgent zzz", '')).toEqual([]);
-    expect(chercher(LIVRES, '', 'manag')).toHaveLength(2);
+    expect(chercher(LIVRES, '', 'manag')).toHaveLength(5);
   });
   it('idée du jour : stable dans la journée, toutes passent', () => {
     const j = (n: number) => ideeDuJour(LIVRES, new Date(2026, 0, 1 + n, 9));

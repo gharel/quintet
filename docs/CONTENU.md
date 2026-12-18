@@ -92,11 +92,24 @@ Vérifié par `tests/donnees/livres.test.ts` : un livre absent ou un nombre faux
 |---|---|---|
 | `habitudes` | 8 | Retard des résultats, entourage, boucle, heure et lieu, bilan : repris dans l’idée voisine. Écarté : talents et gènes |
 | `sept` | 7 | Les 7 habitudes. Compte de confiance avec l’accord gagnant, autonomie avec la coopération, poule aux œufs d’or avec l’entretien |
+| `mindset` | 5 | Anxiété d’échec, défis et effort réunis (le cercle d’évitement). Chefs d’entreprise et couples en une idée. Faux état d’esprit de développement dans l’éloge et les limites. Écarté : sport, éducation des enfants détaillée |
+| `flow` | 6 | Attention limitée et maîtrise de la conscience en une idée. Plaisir et joie, personnalité autotélique avec le flux qui fait grandir. Sens de la vie et but ultime en une idée. Écarté : relations et famille, histoire des cultures |
+| `sens` | 6 | Plaisir et pouvoir avec le besoin de sens. Trois valeurs (œuvre, amour, souffrance) en une idée. Bonheur et succès qui découlent en une idée. Écarté : phases du camp, déréflexion |
 | `gtd` | 7 | Agenda avec le tri, projet avec le prochain geste, prise de hauteur avec le pourquoi. Écarté : matériel de bureau |
 | `deep` | 6 | Paraître occupé avec le travail de surface, heures planifiées avec le rythme, choix des outils avec les distractions |
+| `essentialisme` | 7 | Exploration en une idée ; intention claire avec le critère exigeant ; désengagement avec le non ; marge, petits pas et routine en une idée. Écarté : exemples détaillés d’entreprises |
+| `quatre-mille-semaines` | 6 | Insignifiance cosmique avec les 4 000 semaines ; trois règles de renoncement en une idée ; présent en attente avec le contrôle de l’avenir. Écarté : économie de l’attention, temps des autres |
+| `one-thing` | 7 | Mensonges de la discipline et de la volonté en une idée ; blocage de temps avec les quatre voleurs ; voir grand avec la planification jusqu’à maintenant. Écarté : histoires de réussites |
 | `equipe` | 5 | Les 5 dysfonctions. L’enchaînement est expliqué avec la confiance |
 | `candor` | 5 | Trois conversations, rythmes de carrière et tête-à-tête en une idée. Écarté : embauche, types de réunions |
+| `drive` | 6 | Défauts des primes en deux idées. Rémunération juste avec la prime annoncée. Flux et asymptote de la maîtrise en une idée. Écarté : boîte à outils |
+| `high-output` | 6 | Résultat du manager avec les activités à fort levier. Quantité et qualité en indicateurs jumelés. Écarté : recrutement, évaluations, organisation en matrice, tête-à-tête (déjà dans `candor`) |
+| `good-to-great` | 7 | Les sept concepts de l’auteur, un par idée. Volant d’inertie avec la boucle fatale. Écarté : cas détaillés, entreprises témoins (citées dans les limites) |
 | `systemes` | 12 | 11 idées fusionnées : aisance et halo, disponibilité, Linda, retour à la moyenne, règles simples, échec imaginé, dotation, coûts engagés, formulation, loupe. Écarté : amorçage (cité dans les limites) |
+| `nudge` | 5 | Architecture du choix avec l’inertie des réglages et l’effet des autres, paternalisme libéral avec ses bornes. Écarté : exemples détaillés d’épargne, de santé, de dons d’organes |
+| `cygne-noir` | 6 | Narration rétrospective et preuves silencieuses en une idée ; prévision d’experts avec l’excès de confiance. Écarté : erreur ludique, lois de puissance |
+| `thinking-in-bets` | 5 | Biais du résultat avec l’auto-attribution, pari avec poker contre échecs, autopsie préalable avec le voyage mental dans le temps. Écarté : cas de poker détaillés |
+| `superforecasting` | 6 | Découpage avec la vue extérieure, état d’esprit avec le travail d’équipe. Écarté : récit du concours, portraits |
 | `cointelligence` | 8 | Quatre règles de l’auteur réparties dans les idées. Fusionnés : rôle et personne, tâches à garder et centaure ou cyborg. Écarté : scénarios d’avenir (cités dans les limites), école |
 | `prediction` | 7 | Prédiction et jugement avec leurs compléments, trois sortes de données en une idée, canevas avec le découpage en décisions. Écarté : politique publique |
 | `competing` | 6 | Usine à décisions et architecture, effets de réseau et d’apprentissage, transformation avec la gouvernance. Écarté : cas détaillés |
@@ -108,3 +121,7 @@ Vérifié par `tests/donnees/livres.test.ts` : un livre absent ou un nombre faux
 | `apprenant-adulte` | 6 | Les six postulats de l’andragogie, prêt à apprendre avec l’orientation vers les problèmes ; démarche et contrat en une idée |
 | `design-learn` | 6 | Écarts de connaissance, de savoir-faire, de motivation, d’habitude et d’environnement en une idée ; mémoire et attention ensemble. Écarté : choix des médias |
 | `cnv` | 5 | Sentiments avec l’observation, « je choisis » avec le besoin, quatre façons d’entendre avec l’écoute, merci avec les quatre temps |
+| `influence` | 7 | Les six principes, un par idée, après le raccourci mental qui les relie ; défense dans chaque idée. Écarté : récits, septième principe (unité) cité dans les limites |
+| `amis` | 6 | Les quatre parties du livre condensées en six idées. Écarté : anecdotes |
+| `conversations-cruciales` | 7 | Choix de dupe avec ce que je veux, silence et violence avec les signaux, sécurité avec le contraste. Écarté : cas détaillés |
+| `negociation` | 6 | Les quatre principes, un par idée, plus la solution de rechange et l’adversaire dur. Écarté : cas diplomatiques |

@@ -6,7 +6,7 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await page.clock.install({ time: new Date(2026, 11, 16, 21) });
   await ouvrir(page);
   await expect(page.getByText('Reprendre la lecture')).toHaveCount(0);
-  await expect(page.getByText('Pour commencer')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pour commencer', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Livres', exact: true }).click();
   await page.getByLabel('Chercher un titre').fill('zzz');
   await page.getByRole('button', { name: 'Tout afficher' }).click();

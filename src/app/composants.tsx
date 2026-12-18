@@ -1,6 +1,6 @@
-import { minutes, nomCourt } from '../domaine/lecture.ts';
+import { minutes, nomCourt, surligner } from '../domaine/lecture.ts';
 import { basculer } from '../domaine/sauvegarde.ts';
-import { SUJETS, type Livre } from '../domaine/types.ts';
+import { SUJETS, type Idee, type Livre } from '../domaine/types.ts';
 import { changer, etat } from './etat';
 import { Icone } from './icones';
 
@@ -105,7 +105,16 @@ export function Choix({ reponses, ok, choix, setChoix }: { reponses: readonly st
   );
 }
 
-export function Tuile({ l }: { l: Livre }) {
+/** Texte dont les mots cherchés sont surlignés. */
+export function Surligne({ t, recherche }: { t: string; recherche: string }) {
+  return (
+    <>
+      {surligner(t, recherche).map((p, i) => (p.m ? <mark key={i}>{p.t}</mark> : p.t))}
+    </>
+  );
+}
+
+export function Tuile({ l, idee, recherche = '' }: { l: Livre; idee?: Idee | undefined; recherche?: string }) {
   return (
     <a class="livre" href={`#livre/${l.id}`}>
       <Couverture l={l} lue />
@@ -120,6 +129,12 @@ export function Tuile({ l }: { l: Livre }) {
           <span>{etat.value.pos[l.id] ? 'En cours' : `${l.idees.length} idées, ${minutes(l)} min`}</span>
         )}
       </span>
+      {idee && (
+        <span class="trouve" data-sujet={l.theme}>
+          <span>Idée : </span>
+          <Surligne t={idee.t} recherche={recherche} />
+        </span>
+      )}
     </a>
   );
 }

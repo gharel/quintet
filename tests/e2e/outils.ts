@@ -70,7 +70,8 @@ export const defauts = (page: Page, largeur: number): Promise<string[]> =>
     const r = document.documentElement.scrollWidth > l ? ['la page défile'] : [];
     for (const e of document.querySelectorAll('main *')) {
       const b = e.getBoundingClientRect();
-      if (b.width && b.right > l + 1) r.push(`dépasse : ${e.tagName} ${e.getAttribute('class') ?? ''}`);
+      // La ligne des sujets défile en largeur : ce qui en sort est voulu.
+      if (b.width && b.right > l + 1 && !e.closest('.rangee')) r.push(`dépasse : ${e.tagName} ${e.getAttribute('class') ?? ''}`);
     }
     for (const e of document.querySelectorAll('.couv,.versus>div,.flux>div,.etapes li')) if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) r.push(`coupé : ${e.textContent}`);
     for (const s of document.querySelectorAll('.sch')) {

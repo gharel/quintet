@@ -16,6 +16,13 @@ const TRACES = {
     </>
   ),
   plus: <path d="M5 12h14M12 5v14" />,
+  loupe: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </>
+  ),
+  filtres: <path d="M3 6h18M7 12h10M10 18h4" />,
   menu: (
     <>
       <circle cx="12" cy="12" r="1" />

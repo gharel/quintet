@@ -1,57 +1,207 @@
 import { signal } from '@preact/signals';
 import { Couverture, Tuile } from '../app/composants';
 import { etat, maintenant } from '../app/etat';
+import { Dialogue } from '../app/Dialogue';
 import { Icone } from '../app/icones';
-import { aLire, chercher, minutes, parties } from '../domaine/lecture.ts';
+import { aLire, melanger, minutes, parties, simplifier, trouver, type Trouve } from '../domaine/lecture.ts';
 import { pasEnRevision, prochaine, quand } from '../domaine/sauvegarde.ts';
-import { SUJETS, type Livre } from '../domaine/types.ts';
+import { FAMILLES, SUJETS, type Livre, type Sujet } from '../domaine/types.ts';
+import { EXEMPLES } from '../donnees/exemples.ts';
 import { LIVRES } from '../donnees/livres.ts';
 
 // Gardés le temps de la visite : le retour depuis une fiche retrouve la même liste.
 const recherche = signal('');
 const sujet = signal('');
+const feuille = signal(false);
+const filtreSujets = signal('');
+
+// Exemples tirés au hasard à chaque visite : deux en indication, trois en suggestions.
+const tirage = melanger(EXEMPLES, Math.random);
+const INDICATION = `Ex. : ${tirage[0]}, ${tirage[1]}`;
+const ESSAIS = tirage.slice(2, 5);
+
+const CLES = Object.keys(SUJETS) as Sujet[];
+const COMPTE = Object.fromEntries(CLES.map((k) => [k, LIVRES.filter((l) => l.theme === k).length]));
+const FILTRE_DES = 12;
+
+const champ = () => document.getElementById('cherche')?.focus();
+const nLivres = (n: number) => `${n} ${n > 1 ? 'livres' : 'livre'}`;
+
+function Essais({ titre }: { titre: string }) {
+  return (
+    <div class="essayez">
+      {titre}
+      {ESSAIS.map((m) => (
+        <button key={m} type="button" onClick={() => (recherche.value = m)}>
+          {m}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Etiquette({ texte, retirer, onRetirer }: { texte: string; retirer: string; onRetirer: () => void }) {
+  return (
+    <span class="etiquette">
+      {texte}
+      <button type="button" aria-label={retirer} onClick={onRetirer}>
+        <Icone nom="croix" />
+      </button>
+    </span>
+  );
+}
+
+function choisir(k: string) {
+  sujet.value = k;
+  feuille.value = false;
+  // Le sujet choisi passe en tête : la ligne revient au début.
+  requestAnimationFrame(() => document.querySelector('.rangee')?.scrollTo({ left: 0 }));
+}
+
+function FeuilleSujets() {
+  const f = simplifier(filtreSujets.value.trim());
+  const garde = (k: Sujet) => !f || simplifier(SUJETS[k]).includes(f);
+  const ligne = (k: Sujet | '') => (
+    <li key={k}>
+      <button type="button" data-sujet={k || undefined} aria-pressed={sujet.value === k} onClick={() => choisir(k)}>
+        {k && <i />}
+        <span>{k ? SUJETS[k] : 'Tous les sujets'}</span>
+        <small>{k ? COMPTE[k] : LIVRES.length}</small>
+        {sujet.value === k ? <Icone nom="coche" /> : <b />}
+      </button>
+    </li>
+  );
+  return (
+    <Dialogue id="titre-sujets" titre="Sujets" onFermer={() => (feuille.value = false)}>
+      {CLES.length >= FILTRE_DES && (
+        <input class="ui-input" type="search" aria-label="Filtrer les sujets" placeholder="Filtrer les sujets" value={filtreSujets.value} onInput={(e) => (filtreSujets.value = e.currentTarget.value)} />
+      )}
+      <ul class="liste-sujets">
+        {!f && ligne('')}
+        {FAMILLES.map(([nom, ks]) => {
+          const vus = ks.filter(garde);
+          return vus.length ? (
+            <li key={nom}>
+              <p class="groupe">{nom}</p>
+              <ul class="liste-sujets">{vus.map(ligne)}</ul>
+            </li>
+          ) : null;
+        })}
+      </ul>
+    </Dialogue>
+  );
+}
 
 export function Livres() {
-  const l = chercher(LIVRES, recherche.value, sujet.value);
+  const mot = recherche.value.trim();
+  const { dans, ailleurs } = trouver(LIVRES, mot, sujet.value);
+  const s = sujet.value as Sujet | '';
+  const ordre: (Sujet | '')[] = s ? [s, '', ...CLES.filter((k) => k !== s)] : ['', ...CLES];
+  const tuile = (x: Trouve) => <Tuile key={x.l.id} l={x.l} idee={x.idee} recherche={mot} />;
   return (
     <>
       <h1 tabIndex={-1}>Livres</h1>
-      <div class="pile">
-        <label class="ui-label" for="cherche">
-          Chercher un titre, un auteur ou une idée
-        </label>
-        <input id="cherche" class="ui-input" type="search" autocomplete="off" value={recherche.value} onInput={(e) => (recherche.value = e.currentTarget.value)} />
-        <div class="filtres" role="group" aria-label="Sujet">
-          {[['', 'Tous'] as const, ...Object.entries(SUJETS)].map(([k, nom]) => (
-            <button key={k} type="button" class="filtre" aria-pressed={sujet.value === k} onClick={() => (sujet.value = k)}>
-              {nom}
+      <div class="pile" role="search">
+        <div class="champ">
+          <Icone nom="loupe" />
+          <input
+            id="cherche"
+            class="ui-input"
+            type="search"
+            enterKeyHint="search"
+            autocomplete="off"
+            aria-label="Chercher un titre, un auteur ou une idée"
+            placeholder={INDICATION}
+            value={recherche.value}
+            onInput={(e) => (recherche.value = e.currentTarget.value)}
+          />
+          {recherche.value && (
+            <button
+              type="button"
+              class="effacer"
+              aria-label="Effacer la recherche"
+              onClick={() => {
+                recherche.value = '';
+                champ();
+              }}
+            >
+              <Icone nom="croix" />
             </button>
-          ))}
+          )}
+        </div>
+        {!mot && <Essais titre="Essayez :" />}
+        <div class="sujets">
+          <div class="rangee" role="group" aria-label="Sujet">
+            {ordre.map((k) => (
+              <button key={k} type="button" class="filtre" data-sujet={k || undefined} aria-pressed={s === k} onClick={() => choisir(k)}>
+                {k && <i />}
+                {k ? SUJETS[k] : 'Tous'}
+                <small aria-hidden="true">{k ? COMPTE[k] : LIVRES.length}</small>
+              </button>
+            ))}
+          </div>
+          <button type="button" class="filtre tous" aria-haspopup="dialog" onClick={() => (feuille.value = true)}>
+            <Icone nom="filtres" />
+            Sujets
+          </button>
         </div>
       </div>
       <section class="pile" aria-label="Résultats">
-        <p class="pt att" role="status">
-          {l.length ? `${l.length} ${l.length > 1 ? 'livres' : 'livre'}` : 'Aucun livre trouvé. Essayez un autre mot ou un autre sujet.'}
-        </p>
-        {l.length === 0 && (
-          <button
-            type="button"
-            class="ui-btn ui-btn--outline auto"
-            onClick={() => {
-              recherche.value = '';
-              sujet.value = '';
-              document.getElementById('cherche')?.focus();
-            }}
-          >
-            Tout afficher
-          </button>
+        {dans.length > 0 ? (
+          <div class="compte-livres">
+            <b role="status">{nLivres(dans.length)}</b>
+            {mot && (
+              <>
+                <span>pour</span>
+                <Etiquette texte={`« ${mot} »`} retirer="Retirer le mot" onRetirer={() => (recherche.value = '')} />
+              </>
+            )}
+            {s && (
+              <>
+                <span>dans</span>
+                <Etiquette texte={SUJETS[s]} retirer="Retirer le sujet" onRetirer={() => choisir('')} />
+              </>
+            )}
+          </div>
+        ) : (
+          <div class="vide">
+            <p role="status">
+              <b>
+                Aucun livre sur « {mot} »{s ? ` en ${SUJETS[s]}` : ''}.
+              </b>
+            </p>
+            {s && ailleurs.length > 0 ? (
+              <>
+                <p class="att">{nLivres(ailleurs.length)} en {ailleurs.length > 1 ? 'parlent' : 'parle'} dans d’autres sujets.</p>
+                <button type="button" class="ui-btn" onClick={() => choisir('')}>
+                  Chercher dans tous les sujets
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                class="ui-btn ui-btn--outline"
+                onClick={() => {
+                  recherche.value = '';
+                  sujet.value = '';
+                  champ();
+                }}
+              >
+                Tout afficher
+              </button>
+            )}
+            <Essais titre="Ou essayez :" />
+          </div>
         )}
-        <div class="grille">
-          {l.map((x) => (
-            <Tuile key={x.id} l={x} />
-          ))}
-        </div>
+        <div class="grille">{dans.map(tuile)}</div>
+        {mot && dans.length > 0 && ailleurs.length > 0 && (
+          <>
+            <h2 class="aussi">Aussi dans d’autres sujets</h2>
+            <div class="grille">{ailleurs.map(tuile)}</div>
+          </>
+        )}
       </section>
+      {feuille.value && <FeuilleSujets />}
     </>
   );
 }

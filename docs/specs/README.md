@@ -14,5 +14,6 @@ Une fonctionnalité = un fichier `NNN-nom.md`, validé avant le code.
 | [008](008-categorie-ia.md) | Catégorie IA | codée (0.6.0) |
 | [009](009-categorie-apprendre.md) | Catégorie Apprendre | codée (0.7.0) |
 | [010](010-cinq-livres-par-sujet.md) | Cinq livres par sujet | codée (0.8.0) |
+| [011](011-recherche.md) | Recherche des livres | codée (0.9.0) |
 
 Modèle : **Besoin**, **Ce que voit l’utilisateur**, **Règles**, **Hors périmètre**, **Critères d’acceptation** (vérifiables), **Statut**.

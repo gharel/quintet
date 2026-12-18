@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.9.0 (19 décembre 2026)
+
+Recherche des livres (spec 011).
+
+- Champ avec exemples en indication et suggestions cliquables.
+- Sujets sur une ligne qui défile, avec leur nombre de livres ; liste complète regroupée par famille.
+- L’idée qui répond est montrée sous chaque livre, mots surlignés ; les autres sujets suivent.
+- Recherche plus juste : début des mots, pluriels, textes des idées. « IA » ne trouve plus « essentialisme ».
+
 ## 0.8.0 (18 décembre 2026)
 
 Cinq livres par sujet (spec 010).

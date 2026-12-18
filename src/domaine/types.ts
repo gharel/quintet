@@ -9,6 +9,13 @@ export const SUJETS = {
 } as const;
 export type Sujet = keyof typeof SUJETS;
 
+/** Familles de sujets, pour la liste complète. Chaque sujet dans une seule. */
+export const FAMILLES: readonly (readonly [string, readonly Sujet[]])[] = [
+  ['Soi', ['perso', 'prod']],
+  ['Les autres', ['com', 'manag']],
+  ['Penser et apprendre', ['apprendre', 'decision', 'ia']],
+];
+
 /** Colonne d’un schéma : un titre, puis des lignes. */
 export type Colonne = readonly [string, ...string[]];
 

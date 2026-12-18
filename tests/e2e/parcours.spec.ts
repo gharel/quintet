@@ -15,6 +15,15 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await expect(page.getByText('5 livres')).toBeVisible();
   await page.getByRole('button', { name: 'Apprendre', exact: true }).click();
   await expect(page.getByText('5 livres')).toBeVisible();
+  await page.getByRole('button', { name: 'Sujets', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /Décision/ }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Décision', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByLabel('Chercher un titre').fill('motivation');
+  await expect(page.getByText('Aucun livre sur « motivation » en Décision.')).toBeVisible();
+  await page.getByRole('button', { name: 'Chercher dans tous les sujets' }).click();
+  await expect(page.getByText('Trois versions de la motivation')).toBeVisible();
+  await page.getByRole('button', { name: 'Effacer la recherche' }).click();
   await page.getByRole('button', { name: 'Tous', exact: true }).click();
   await page.getByLabel('Chercher un titre').fill('kahneman');
   await expect(page.getByText('1 livre', { exact: true })).toBeVisible();

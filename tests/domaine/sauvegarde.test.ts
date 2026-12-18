@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { aLire, chercher, dernierPas, etapeDe, ideeDuJour, minutes, parties } from '../../src/domaine/lecture.ts';
+import { aLire, chercher, dernierPas, etapeDe, ideeDuJour, minutes, parties, surligner, trouver as trouverLivres } from '../../src/domaine/lecture.ts';
+import { FAMILLES, SUJETS } from '../../src/domaine/types.ts';
+import { EXEMPLES } from '../../src/donnees/exemples.ts';
 import { aRevoir, dansJours, delai, ETAT_INITIAL, exporterEtat, finir, importerEtat, juger, lireEtat, pasEnRevision, prochaine, quand, trouver } from '../../src/domaine/sauvegarde.ts';
 import { livre, LIVRES } from '../../src/donnees/livres.ts';
 
@@ -103,6 +105,28 @@ describe('lecture', () => {
     expect(chercher(LIVRES, 'reussir organiser', '').map((l) => l.id)).toEqual(['gtd']);
     expect(chercher(LIVRES, "l'urgent zzz", '')).toEqual([]);
     expect(chercher(LIVRES, '', 'manag')).toHaveLength(5);
+  });
+  it('recherche : début des mots, pluriels, textes des idées, autres sujets', () => {
+    expect(chercher(LIVRES, 'IA', '').every((l) => l.theme === 'ia')).toBe(true);
+    expect(chercher(LIVRES, 'habitude', '')).toEqual(chercher(LIVRES, 'habitudes', ''));
+    expect(chercher(LIVRES, 'mémoire', '').length).toBeGreaterThan(0);
+    const r = trouverLivres(LIVRES, 'motivation', 'manag');
+    expect(r.dans.map((x) => x.l.id)).toEqual(['drive']);
+    expect(r.dans[0]?.idee?.t).toBe('Trois versions de la motivation');
+    expect(r.ailleurs.every((x) => x.l.theme !== 'manag')).toBe(true);
+    expect(r.ailleurs.length).toBeGreaterThan(0);
+    expect(trouverLivres(LIVRES, '', 'manag').ailleurs).toEqual([]);
+  });
+  it('les exemples trouvent tous un livre', () => {
+    for (const m of EXEMPLES) expect(chercher(LIVRES, m, ''), m).not.toHaveLength(0);
+  });
+  it('surligner : mots entiers, sans accents', () => {
+    expect(surligner('La motivation vient', 'MOTIV')).toEqual([{ t: 'La ', m: false }, { t: 'motivation', m: true }, { t: ' vient', m: false }]);
+    expect(surligner('Les émotions', 'emotion')).toEqual([{ t: 'Les ', m: false }, { t: 'émotions', m: true }]);
+    expect(surligner('essentialisme', 'ia')).toEqual([{ t: 'essentialisme', m: false }]);
+  });
+  it('familles : chaque sujet dans une seule', () => {
+    expect(FAMILLES.flatMap(([, k]) => k).sort()).toEqual(Object.keys(SUJETS).sort());
   });
   it('idée du jour : stable dans la journée, toutes passent', () => {
     const j = (n: number) => ideeDuJour(LIVRES, new Date(2026, 0, 1 + n, 9));

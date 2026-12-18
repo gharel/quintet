@@ -1,5 +1,5 @@
 // Parcours d’un résumé : la phrase, les idées (autant que le livre en a), les limites, les questions, l’action.
-import type { Idee, Livre } from './types.ts';
+import { SUJETS, type Idee, type Livre } from './types.ts';
 
 export const dernierPas = (l: Livre): number => l.idees.length + l.quiz.length + 2;
 
@@ -39,14 +39,69 @@ export function minutes(l: Livre): number {
 /** Sans accents ni majuscules, apostrophes droites. */
 export const simplifier = (s: string): string => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/’/g, "'");
 
-/** Tous les mots cherchés doivent se trouver dans le titre, l’auteur ou les titres des idées. */
-export function chercher(livres: readonly Livre[], texte: string, sujet: string): Livre[] {
-  const mots = simplifier(texte).split(/\s+/).filter(Boolean);
-  return livres.filter((l) => {
-    if (sujet && l.theme !== sujet) return false;
-    const foin = simplifier([l.titre, l.court ?? '', l.auteur, ...l.idees.map((i) => i.t)].join(' '));
-    return mots.every((m) => foin.includes(m));
+const LETTRE = /[a-z0-9œæ]/;
+/** Forme simple d’un mot : pluriel en s ou x retiré. */
+const racine = (m: string): string => (m.length > 3 ? m.replace(/[sx]$/, '') : m);
+/** Mots d’un texte, simplifiés. */
+const motsDe = (s: string): string[] => simplifier(s).split(/[^a-z0-9œæ]+/).filter(Boolean).map(racine);
+/** Un mot cherché se trouve au début d’un mot du texte, jamais au milieu (« ia » ne trouve pas « essentialisme »). */
+const contient = (texte: readonly string[], m: string): boolean => texte.some((w) => w.startsWith(m));
+
+export interface Trouve {
+  l: Livre;
+  /** L’idée qui répond le mieux, quand la recherche porte sur des mots. */
+  idee?: Idee;
+}
+
+/**
+ * Tous les mots cherchés doivent se trouver dans le livre : titre, auteur, sujet, thèse, titres et textes des idées.
+ * Classement : titre et auteur d’abord, puis titre d’une idée, puis texte. `ailleurs` : les livres des autres sujets.
+ */
+export function trouver(livres: readonly Livre[], texte: string, sujet: string): { dans: Trouve[]; ailleurs: Trouve[] } {
+  const cherches = motsDe(texte);
+  const notes = livres.flatMap((l): { l: Livre; note: number; idee?: Idee }[] => {
+    if (!cherches.length) return [{ l, note: 0 }];
+    const tete = motsDe([l.titre, l.court ?? '', l.auteur, SUJETS[l.theme]].join(' '));
+    const idees = l.idees.map((i) => ({ i, t: motsDe(i.t), x: motsDe(i.x) }));
+    const these = motsDe(l.these);
+    let note = 0;
+    for (const m of cherches) {
+      const n = contient(tete, m) ? 3 : idees.some((d) => contient(d.t, m)) ? 2 : idees.some((d) => contient(d.x, m)) || contient(these, m) ? 1 : 0;
+      if (!n) return [];
+      note += n;
+    }
+    let idee: Idee | undefined;
+    let meilleur = 0;
+    for (const d of idees) {
+      const v = cherches.reduce((a, m) => a + (contient(d.t, m) ? 2 : contient(d.x, m) ? 1 : 0), 0);
+      if (v > meilleur) [idee, meilleur] = [d.i, v];
+    }
+    return [idee ? { l, note, idee } : { l, note }];
   });
+  const tries = notes.sort((a, b) => b.note - a.note).map(({ l, idee }) => (idee ? { l, idee } : { l }));
+  return { dans: tries.filter((x) => !sujet || x.l.theme === sujet), ailleurs: sujet && cherches.length ? tries.filter((x) => x.l.theme !== sujet) : [] };
+}
+
+export const chercher = (livres: readonly Livre[], texte: string, sujet: string): Livre[] => trouver(livres, texte, sujet).dans.map((x) => x.l);
+
+/** Découpe un texte pour surligner les mots qui commencent par un mot cherché. */
+export function surligner(texte: string, recherche: string): { t: string; m: boolean }[] {
+  const cherches = motsDe(recherche);
+  const simple = texte.split('').map((c) => simplifier(c)[0] ?? c).join('');
+  const marque: boolean[] = Array.from({ length: texte.length }, () => false);
+  for (let i = 0; i < simple.length; i++) {
+    if (!LETTRE.test(simple[i] ?? '') || (i > 0 && LETTRE.test(simple[i - 1] ?? ''))) continue;
+    if (!cherches.some((m) => simple.startsWith(m, i))) continue;
+    for (let j = i; j < simple.length && LETTRE.test(simple[j] ?? ''); j++) marque[j] = true;
+  }
+  const r: { t: string; m: boolean }[] = [];
+  texte.split('').forEach((c, i) => {
+    const m = marque[i] ?? false;
+    const der = r[r.length - 1];
+    if (der && der.m === m) der.t += c;
+    else r.push({ t: c, m });
+  });
+  return r;
 }
 
 /** Livres ni lus ni commencés : ceux du même sujet d’abord, puis l’ordre du catalogue. */

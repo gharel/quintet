@@ -102,4 +102,9 @@ Vérifié par `tests/donnees/livres.test.ts` : un livre absent ou un nombre faux
 | `competing` | 6 | Usine à décisions et architecture, effets de réseau et d’apprentissage, transformation avec la gouvernance. Écarté : cas détaillés |
 | `humain-machine` | 6 | Les trois rôles humains en une idée, les trois aides de la machine en une autre. Les huit compétences de fusion : exemples dans une idée |
 | `snake-oil` | 6 | Prédiction de la vie des gens avec l’opacité, battage et mesures trompeuses en une idée. Écarté : histoire des réseaux de neurones |
+| `apprendre` | 5 | Les quatre piliers de l’auteur, un par idée, après le cerveau qui prédit. Écarté : apprentissage des machines, école |
+| `make-it-stick` | 6 | Génération, élaboration et réflexion avec les difficultés utiles, état d’esprit avec les styles. Écarté : récits détaillés |
+| `activer-neurones` | 6 | Répétition avec l’espacement. Écarté : exemples de classe |
+| `apprenant-adulte` | 6 | Les six postulats de l’andragogie, prêt à apprendre avec l’orientation vers les problèmes ; démarche et contrat en une idée |
+| `design-learn` | 6 | Écarts de connaissance, de savoir-faire, de motivation, d’habitude et d’environnement en une idée ; mémoire et attention ensemble. Écarté : choix des médias |
 | `cnv` | 5 | Sentiments avec l’observation, « je choisis » avec le besoin, quatre façons d’entendre avec l’écoute, merci avec les quatre temps |

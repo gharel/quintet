@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.7.0 (18 décembre 2026)
+
+Catégorie Apprendre (spec 009).
+
+- Nouveau sujet « Apprendre », avec cinq livres sur les neurosciences et la formation des adultes : Apprendre !, Mets-toi ça dans la tête !, Activer ses neurones, L’apprenant adulte, Design for How People Learn. Résumés à relire.
+
 ## 0.6.0 (18 décembre 2026)
 
 Catégorie IA et vingt schémas nouveaux (specs 007 et 008).

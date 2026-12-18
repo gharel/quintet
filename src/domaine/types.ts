@@ -5,6 +5,7 @@ export const SUJETS = {
   decision: 'Décision',
   com: 'Communication',
   ia: 'IA',
+  apprendre: 'Apprendre',
 } as const;
 export type Sujet = keyof typeof SUJETS;
 
@@ -112,7 +113,7 @@ export interface Livre {
   auteur: string;
   annee: number;
   theme: Sujet;
-  motif: 'marches' | 'cible' | 'boite' | 'ondes' | 'pyramide' | 'bulles' | 'deux' | 'fenetre' | 'duo' | 'courbe' | 'puce' | 'rouages' | 'loupe';
+  motif: 'marches' | 'cible' | 'boite' | 'ondes' | 'pyramide' | 'bulles' | 'deux' | 'fenetre' | 'duo' | 'courbe' | 'puce' | 'rouages' | 'loupe' | 'cerveau' | 'repetition' | 'neurone' | 'livre' | 'crayon';
   these: string;
   pour: string;
   idees: readonly Idee[];

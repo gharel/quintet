@@ -55,6 +55,21 @@ const MOTIFS = {
   puce: <path fill-rule="evenodd" d="M30 22h40a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Zm6 14v28h28V36ZM34 8h8v10h-8Zm24 0h8v10h-8ZM34 82h8v10h-8Zm24 0h8v10h-8ZM8 34h10v8H8Zm0 24h10v8H8Zm74-24h10v8H82Zm0 24h10v8H82Z" />,
   rouages: <path fill-rule="evenodd" d=" M52 40a12 12 0 1 0 0 24 12 12 0 0 0 0-24Z" />,
   loupe: <path fill-rule="evenodd" d="M42 8a34 34 0 1 1 0 68 34 34 0 0 1 0-68Zm0 12a22 22 0 1 0 0 44 22 22 0 0 0 0-44ZM64 72l8-8 22 22-8 8Z" />,
+  cerveau: (
+    <>
+      <path d="M47 14C28 14 12 28 12 48c0 10 4 18 10 24 2 10 12 16 25 14Z" />
+      <path d="M53 14c19 0 35 14 35 34 0 10-4 18-10 24-2 10-12 16-25 14Z" opacity=".65" />
+    </>
+  ),
+  repetition: <path d="M8 92V30h10v62Zm18 0V50h10v42Zm26 0V40h10v52Zm36 0V22h10v70Z" />,
+  neurone: <path d="M50 8 57 37 86 28 64 50 86 72 57 63 50 92 43 63 14 72 36 50 14 28 43 37Z" />,
+  livre: (
+    <>
+      <path d="M8 22c16-6 30-6 40 4v64c-10-10-24-10-40-4Z" />
+      <path d="M92 22c-16-6-30-6-40 4v64c10-10 24-10 40-4Z" opacity=".65" />
+    </>
+  ),
+  crayon: <path d="M68 8 92 32 40 84 12 92 20 64Z" />,
   fenetre: <path fill-rule="evenodd" d="M18 8h64a8 8 0 0 1 8 8v68a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Zm4 12v26h22V20Zm34 0v26h22V20ZM22 56v24h22V56Zm34 0v24h22V56Z" />,
 };
 

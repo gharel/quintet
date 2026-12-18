@@ -4,7 +4,7 @@ Consignes pour les agents de code et les humains. Produit : `docs/PLAN.md`. Fonc
 
 ## État
 
-16 décembre 2026 : maquette, nom et icône validés ; 0.1.0 codée (spec 001), dépôt public `gharel/quintet`, publiée sur gharel.github.io/quintet. Puis 0.2.0 : confort de lecture et guidage (spec 002). Puis 0.3.0 : nombre d’idées propre à chaque livre (spec 003). Puis 0.4.0 : idées condensées, réponses au choix, écran Progrès (spec 004). Puis 0.5.0 : schémas plus variés (spec 006). Puis 0.6.0 : catégorie IA et vingt schémas nouveaux (specs 007 et 008).
+16 décembre 2026 : maquette, nom et icône validés ; 0.1.0 codée (spec 001), dépôt public `gharel/quintet`, publiée sur gharel.github.io/quintet. Puis 0.2.0 : confort de lecture et guidage (spec 002). Puis 0.3.0 : nombre d’idées propre à chaque livre (spec 003). Puis 0.4.0 : idées condensées, réponses au choix, écran Progrès (spec 004). Puis 0.5.0 : schémas plus variés (spec 006). Puis 0.6.0 : catégorie IA et vingt schémas nouveaux (specs 007 et 008). Puis 0.7.0 : catégorie Apprendre (spec 009).
 
 ## Règles
 

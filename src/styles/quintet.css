@@ -7,6 +7,7 @@
 [data-sujet=decision]{--c:oklch(0.47 0.14 8);--cs:oklch(0.8 0.11 8)}
 [data-sujet=com]{--c:oklch(0.5 0.1 85);--cs:oklch(0.82 0.13 85)}
 [data-sujet=ia]{--c:oklch(0.48 0.14 300);--cs:oklch(0.8 0.11 300)}
+[data-sujet=apprendre]{--c:oklch(0.47 0.09 205);--cs:oklch(0.8 0.1 205)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) [data-sujet]{--t:var(--cs)}}
 :root[data-theme=dark] [data-sujet]{--t:var(--cs)}
 

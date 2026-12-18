@@ -12,5 +12,6 @@ Une fonctionnalité = un fichier `NNN-nom.md`, validé avant le code.
 | [006](006-schemas-varies.md) | Schémas plus variés | codée (0.5.0) |
 | [007](007-vingt-schemas.md) | Vingt schémas nouveaux | codée (0.6.0) |
 | [008](008-categorie-ia.md) | Catégorie IA | codée (0.6.0) |
+| [009](009-categorie-apprendre.md) | Catégorie Apprendre | codée (0.7.0) |
 
 Modèle : **Besoin**, **Ce que voit l’utilisateur**, **Règles**, **Hors périmètre**, **Critères d’acceptation** (vérifiables), **Statut**.

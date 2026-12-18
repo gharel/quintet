@@ -267,11 +267,11 @@ function Pont({ s }: { s: De<'pont'> }) {
       <path d="M56 160 Q90 152 124 160 T192 160 T264 160" class="rail" />
       <Ap i={0}>
         <rect x={0} y={100} width={56} height={80} rx={4} class="doux1" />
-        <Txt x={30} y={74} t={s.a} />
+        <Txt x={2} y={74} t={s.a} a="start" />
       </Ap>
       <Ap i={s.n.length + 1}>
         <rect x={264} y={100} width={56} height={80} rx={4} class="plein" />
-        <Txt x={290} y={74} t={s.b} c="gras" />
+        <Txt x={318} y={74} t={s.b} a="end" c="gras" />
         <path d="M56 100 Q160 28 264 100" class="trait epais" />
       </Ap>
       {s.n.map((l, i) => {

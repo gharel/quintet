@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.6.0 (18 décembre 2026)
+
+Catégorie IA et vingt schémas nouveaux (specs 007 et 008).
+
+- Nouveau sujet « IA », avec cinq livres : Co-intelligence, Prediction Machines, Competing in the Age of AI, Human + Machine, AI Snake Oil. Résumés à relire.
+- Vingt dessins nouveaux : arbre de décision, ensembles, chemin, levier, goulot, barres classées, toile, anneau, seuil, pont, engrenages, couches, boucles, nuage de points, double losange, cibles, marches, garde-fous, boîte noire, dominos.
+
 ## 0.5.0 (18 décembre 2026)
 
 Schémas plus variés (spec 006).

@@ -54,6 +54,26 @@ Choisir le dessin qui dit l’idée à lui seul, et varier : dans un livre, pas 
 | `courbes` | Une évolution dans le temps |
 | `score` | Un but commun que chacun alimente |
 | `reseau` | Qui est relié à qui |
+| `arbre` | Des questions en cascade jusqu’à une décision |
+| `venn` | Deux ou trois ensembles et leur zone commune |
+| `chemin` | Un parcours, chaque obstacle avec sa parade |
+| `levier` | Un petit effort bien placé qui soulève beaucoup |
+| `goulot` | L’étape la plus étroite qui limite tout |
+| `pareto` | Des barres classées, les premières en avant |
+| `radar` | Deux profils comparés sur plusieurs axes |
+| `cadran` | Un tout partagé en secteurs |
+| `seuil` | Un point de bascule |
+| `pont` | L’écart entre deux états et ce qui le comble |
+| `engrenages` | Des éléments qui s’entraînent |
+| `pile` | Des couches qui reposent les unes sur les autres |
+| `boucles` | Une boucle qui s’emballe face à une boucle qui freine |
+| `nuage` | Des éléments placés sur deux axes |
+| `diamant` | Ouvrir puis resserrer, deux fois |
+| `cible` | Sûr de soi ou exact |
+| `maturite` | Des niveaux qui montent |
+| `gardefous` | Les règles qui bordent une décision |
+| `boitenoire` | Entrée, boîte opaque, sortie à vérifier |
+| `dominos` | Une réaction en chaîne |
 | `perte`, `aires`, `curseur` | Propres à une idée |
 
 ## Ce qui suit le nombre d’idées
@@ -77,4 +97,9 @@ Vérifié par `tests/donnees/livres.test.ts` : un livre absent ou un nombre faux
 | `equipe` | 5 | Les 5 dysfonctions. L’enchaînement est expliqué avec la confiance |
 | `candor` | 5 | Trois conversations, rythmes de carrière et tête-à-tête en une idée. Écarté : embauche, types de réunions |
 | `systemes` | 12 | 11 idées fusionnées : aisance et halo, disponibilité, Linda, retour à la moyenne, règles simples, échec imaginé, dotation, coûts engagés, formulation, loupe. Écarté : amorçage (cité dans les limites) |
+| `cointelligence` | 8 | Quatre règles de l’auteur réparties dans les idées. Fusionnés : rôle et personne, tâches à garder et centaure ou cyborg. Écarté : scénarios d’avenir (cités dans les limites), école |
+| `prediction` | 7 | Prédiction et jugement avec leurs compléments, trois sortes de données en une idée, canevas avec le découpage en décisions. Écarté : politique publique |
+| `competing` | 6 | Usine à décisions et architecture, effets de réseau et d’apprentissage, transformation avec la gouvernance. Écarté : cas détaillés |
+| `humain-machine` | 6 | Les trois rôles humains en une idée, les trois aides de la machine en une autre. Les huit compétences de fusion : exemples dans une idée |
+| `snake-oil` | 6 | Prédiction de la vie des gens avec l’opacité, battage et mesures trompeuses en une idée. Écarté : histoire des réseaux de neurones |
 | `cnv` | 5 | Sentiments avec l’observation, « je choisis » avec le besoin, quatre façons d’entendre avec l’écoute, merci avec les quatre temps |

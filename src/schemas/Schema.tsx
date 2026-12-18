@@ -1,35 +1,8 @@
 // Moteur de schémas : un type et des libellés donnent un dessin. Aucun dessin fait à la main pour un livre.
-import type { ComponentChildren } from 'preact';
 import { useId, useState } from 'preact/hooks';
 import type { Colonne, DonneesSchema } from '../domaine/types.ts';
-
-type De<T extends DonneesSchema['type']> = Extract<DonneesSchema, { type: T }>;
-const plat = (s: string) => s.replace(/\|/g, ' ');
-
-/** Texte centré en hauteur, sur une ligne par « | ». `dy` et non dominant-baseline, que WebKit n’applique pas aux tspan. */
-function Txt({ x, y, t, c, a = 'middle' }: { x: number; y: number; t: string; c?: string; a?: 'start' | 'middle' | 'end' }) {
-  const lignes = t.split('|');
-  return (
-    <text x={x} y={y - (lignes.length - 1) * 8} text-anchor={a} class={c}>
-      {lignes.map((l, i) => (
-        <tspan key={i} x={x} dy={i ? 16 : '0.36em'}>
-          {l}
-        </tspan>
-      ))}
-    </text>
-  );
-}
-/** Partie qui apparaît à son tour (i) dans le lecteur. */
-const Ap = ({ i, children }: { i: number; children: ComponentChildren }) => (
-  <g class="ap" style={{ '--i': i }}>
-    {children}
-  </g>
-);
-const Dessin = ({ h, titre, children }: { h: number; titre: string; children: ComponentChildren }) => (
-  <svg class="sch" viewBox={`0 0 320 ${h}`} role="img" aria-label={titre}>
-    {children}
-  </svg>
-);
+import { Ap, Dessin, Txt, plat, type De } from './base.tsx';
+import { Suite } from './suite.tsx';
 
 const Bloc = ({ c, fort, i }: { c: Colonne; fort: boolean; i: number }) => (
   <div class={fort ? 'ap fort' : 'ap'} style={{ '--i': i }}>
@@ -594,6 +567,8 @@ function Contenu({ s }: { s: DonneesSchema }) {
       return <Score s={s} />;
     case 'reseau':
       return <Reseau s={s} />;
+    default:
+      return <Suite s={s} />;
   }
 }
 export const Schema = ({ s }: { s: DonneesSchema }) => (

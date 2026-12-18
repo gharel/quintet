@@ -10,7 +10,10 @@ test('du premier livre à la révision du lendemain', async ({ page }) => {
   await page.getByRole('link', { name: 'Livres', exact: true }).click();
   await page.getByLabel('Chercher un titre').fill('zzz');
   await page.getByRole('button', { name: 'Tout afficher' }).click();
-  await expect(page.getByText('8 livres')).toBeVisible();
+  await expect(page.getByText(`${LIVRES.length} livres`)).toBeVisible();
+  await page.getByRole('button', { name: 'IA', exact: true }).click();
+  await expect(page.getByText('5 livres')).toBeVisible();
+  await page.getByRole('button', { name: 'Tous', exact: true }).click();
   await page.getByLabel('Chercher un titre').fill('kahneman');
   await expect(page.getByText('1 livre', { exact: true })).toBeVisible();
   await page.locator('.grille a').click();

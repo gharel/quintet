@@ -4,6 +4,7 @@ export const SUJETS = {
   manag: 'Management',
   decision: 'Décision',
   com: 'Communication',
+  ia: 'IA',
 } as const;
 export type Sujet = keyof typeof SUJETS;
 
@@ -42,7 +43,42 @@ export type DonneesSchema =
   /** Un tableau commun (titre, valeur) que chaque élément de `l` alimente. */
   | { type: 'score'; titre: string; v: string; l: readonly string[] }
   /** À gauche, tout passe par `centre` ; à droite, tous reliés. */
-  | { type: 'reseau'; a: string; b: string; centre: string };
+  | { type: 'reseau'; a: string; b: string; centre: string }
+  /** Questions en cascade [question, issue si non] ; `fin` : l’issue si tout est oui. */
+  | { type: 'arbre'; n: readonly (readonly [string, string])[]; fin: string }
+  /** Deux ou trois ensembles ; `m` : leur zone commune. */
+  | { type: 'venn'; e: readonly string[]; m: string }
+  /** Étapes [obstacle, parade], jusqu’à `fin`. */
+  | { type: 'chemin'; n: readonly (readonly [string, string])[]; fin: string }
+  | { type: 'levier'; effort: string; appui: string; charge: string; m: string }
+  /** `lent` : l’étape la plus étroite. */
+  | { type: 'goulot'; n: readonly string[]; lent: number; m: string }
+  /** Barres [nom, valeur de 0 à 1], de la plus grande à la plus petite ; `fort` : nombre de barres en avant. */
+  | { type: 'pareto'; l: readonly (readonly [string, number])[]; fort: number; m: string }
+  /** Valeurs de 0 à 1 par axe : `v` le profil en avant, `w` celui de comparaison ; `noms` : [v, w]. */
+  | { type: 'radar'; axes: readonly string[]; v: readonly number[]; w: readonly number[]; noms: readonly [string, string] }
+  /** Secteurs [nom, part] ; le premier est en avant. */
+  | { type: 'cadran'; l: readonly (readonly [string, number])[]; m: string }
+  | { type: 'seuil'; x: string; y: string; avant: string; apres: string; m: string }
+  /** `a` : où l’on est, `b` : où l’on va, `n` : les piliers. */
+  | { type: 'pont'; a: string; b: string; n: readonly string[] }
+  | { type: 'engrenages'; n: readonly string[]; m: string }
+  /** Couches, du haut vers la base. */
+  | { type: 'pile'; n: readonly string[] }
+  /** Deux boucles de trois éléments : `a` s’emballe (+), `b` se freine (−). */
+  | { type: 'boucles'; a: readonly [string, readonly string[]]; b: readonly [string, readonly string[]] }
+  /** Points [nom, x, y de 0 à 1, en avant] sur deux axes. */
+  | { type: 'nuage'; x: string; y: string; p: readonly (readonly [string, number, number, boolean])[]; m: string }
+  /** Quatre temps (ouvrir, resserrer, ouvrir, resserrer) et le nom des deux losanges. */
+  | { type: 'diamant'; n: readonly [string, string, string, string]; m: readonly [string, string] }
+  /** `a` : tirs groupés hors du centre, `b` : tirs au centre. */
+  | { type: 'cible'; a: string; b: string; m: string }
+  | { type: 'maturite'; n: readonly string[] }
+  /** Barrières du haut (`h`) et du bas (`b`) le long de la route `m`. */
+  | { type: 'gardefous'; h: readonly string[]; b: readonly string[]; m: string }
+  /** Entrée, boîte, sortie, et `m` : ce qui vérifie la sortie. */
+  | { type: 'boitenoire'; e: string; b: string; s: string; m: string }
+  | { type: 'dominos'; n: readonly string[] };
 
 export interface Idee {
   /** Numéro permanent, clé des révisions et du carnet : l’ordre de lecture peut changer, pas lui. Jamais réutilisé. */
@@ -76,7 +112,7 @@ export interface Livre {
   auteur: string;
   annee: number;
   theme: Sujet;
-  motif: 'marches' | 'cible' | 'boite' | 'ondes' | 'pyramide' | 'bulles' | 'deux' | 'fenetre';
+  motif: 'marches' | 'cible' | 'boite' | 'ondes' | 'pyramide' | 'bulles' | 'deux' | 'fenetre' | 'duo' | 'courbe' | 'puce' | 'rouages' | 'loupe';
   these: string;
   pour: string;
   idees: readonly Idee[];

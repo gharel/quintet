@@ -40,6 +40,21 @@ const MOTIFS = {
       <circle cx="60" cy="50" r="12" />
     </>
   ),
+  duo: (
+    <>
+      <circle cx="36" cy="56" r="28" opacity=".6" />
+      <circle cx="64" cy="44" r="28" />
+    </>
+  ),
+  courbe: (
+    <>
+      <path d="M8 92V82c22 0 34-14 46-32S76 18 92 14v78Z" opacity=".65" />
+      <circle cx="92" cy="14" r="8" />
+    </>
+  ),
+  puce: <path fill-rule="evenodd" d="M30 22h40a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Zm6 14v28h28V36ZM34 8h8v10h-8Zm24 0h8v10h-8ZM34 82h8v10h-8Zm24 0h8v10h-8ZM8 34h10v8H8Zm0 24h10v8H8Zm74-24h10v8H82Zm0 24h10v8H82Z" />,
+  rouages: <path fill-rule="evenodd" d=" M52 40a12 12 0 1 0 0 24 12 12 0 0 0 0-24Z" />,
+  loupe: <path fill-rule="evenodd" d="M42 8a34 34 0 1 1 0 68 34 34 0 0 1 0-68Zm0 12a22 22 0 1 0 0 44 22 22 0 0 0 0-44ZM64 72l8-8 22 22-8 8Z" />,
   fenetre: <path fill-rule="evenodd" d="M18 8h64a8 8 0 0 1 8 8v68a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Zm4 12v26h22V20Zm34 0v26h22V20ZM22 56v24h22V56Zm34 0v24h22V56Z" />,
 };
 

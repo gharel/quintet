@@ -1,6 +1,6 @@
 {
   "name": "quintet",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "license": "MIT",
   "description": "Quintet : des livres résumés en 5 idées et 5 schémas, application web locale d’abord",

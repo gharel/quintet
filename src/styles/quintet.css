@@ -6,6 +6,7 @@
 [data-sujet=manag]{--c:oklch(0.45 0.09 165);--cs:oklch(0.8 0.12 165)}
 [data-sujet=decision]{--c:oklch(0.47 0.14 8);--cs:oklch(0.8 0.11 8)}
 [data-sujet=com]{--c:oklch(0.5 0.1 85);--cs:oklch(0.82 0.13 85)}
+[data-sujet=ia]{--c:oklch(0.48 0.14 300);--cs:oklch(0.8 0.11 300)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) [data-sujet]{--t:var(--cs)}}
 :root[data-theme=dark] [data-sujet]{--t:var(--cs)}
 
@@ -174,6 +175,11 @@ main{padding:24px 16px calc(96px + env(safe-area-inset-bottom));max-width:1040px
 .rythmes .att{color:color-mix(in oklab,var(--foreground) 74%,transparent)}
 .sch .grand{font-size:22px;font-weight:700}
 .trait.fin{stroke-width:1.500}
+.sch .petit{font-size:12px}
+.tiret{stroke-dasharray:5 5}
+.voile{fill-opacity:.6}
+.ecart{stroke:var(--background);stroke-width:2}
+.rail.inv-trait{stroke:color-mix(in oklab,var(--primary-foreground) 60%,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .coches{display:grid;gap:8px;width:100%;max-width:440px;margin:auto}
 .coches li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;line-height:1.3;background:color-mix(in oklab,var(--t) 22%,var(--background))}

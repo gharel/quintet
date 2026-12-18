@@ -10,5 +10,7 @@ Une fonctionnalité = un fichier `NNN-nom.md`, validé avant le code.
 | [004](004-progres-et-reponses.md) | Idées condensées, réponses au choix, progrès | codée |
 | [005](005-audio.md) | Écouter les résumés | validée, non codée |
 | [006](006-schemas-varies.md) | Schémas plus variés | codée (0.5.0) |
+| [007](007-vingt-schemas.md) | Vingt schémas nouveaux | codée (0.6.0) |
+| [008](008-categorie-ia.md) | Catégorie IA | codée (0.6.0) |
 
 Modèle : **Besoin**, **Ce que voit l’utilisateur**, **Règles**, **Hors périmètre**, **Critères d’acceptation** (vérifiables), **Statut**.

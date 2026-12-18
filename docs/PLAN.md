@@ -33,16 +33,16 @@ Cinq onglets : **Aujourd’hui** (reprendre, idées à revoir, une idée), **Liv
 
 - **Textes originaux** : idées reformulées, aucune phrase reprise du livre, aucune couverture d’éditeur. Chaque fiche dit qu’elle ne remplace pas le livre.
 - **Droit** : les idées ne sont pas protégées, leur expression et le plan détaillé d’un livre peuvent l’être. C’est une règle générale rappelée de mémoire : les recherches n’ont donné aucune source fiable. **À vérifier avant de publier.**
-- **Taille** : 8 livres, 55 idées, de 5 à 12 par livre après condensation (0.4.0). Chaque idée a une question de révision à quatre réponses, trois fausses mais plausibles (0.4.1).
-- **Relecture** : les 8 résumés ont été écrits par l’IA à partir de sa connaissance des livres, sans le texte sous les yeux. Chacun porte le statut « à relire » tant qu’une personne qui connaît le livre ne l’a pas validé.
-- **Fabrication** : un livre = un objet de données. 24 types de schémas paramétrés (liste dans `CONTENU.md`), dont trois propres à une idée. Un nouveau livre ne demande presque jamais de nouveau code.
+- **Taille** : 13 livres, 88 idées, de 5 à 12 par livre après condensation (0.4.0), dont 5 livres sur l’IA (0.6.0). Chaque idée a une question de révision à quatre réponses, trois fausses mais plausibles (0.4.1).
+- **Relecture** : les 13 résumés ont été écrits par l’IA à partir de sa connaissance des livres, sans le texte sous les yeux. Chacun porte le statut « à relire » tant qu’une personne qui connaît le livre ne l’a pas validé.
+- **Fabrication** : un livre = un objet de données. 44 types de schémas paramétrés (liste dans `CONTENU.md`, dessins dans `src/schemas/Schema.tsx` et `suite.tsx`), dont trois propres à une idée. Un nouveau livre ne demande presque jamais de nouveau code.
 
 ## 6. Lots
 
 | Lot | Contenu |
 |---|---|
 | 1 | **Fait (0.1.0 à 0.4.1).** Application installable et hors ligne, 8 livres (à relire), révision à choix, carnet, progrès et jeu, export et import des données |
-| 2 | Catalogue porté à 30 livres, par séries de 5 ou 6. **En pause** depuis le 17 décembre 2026 : ne pas proposer de liste de livres |
+| 2 | Catalogue porté à 30 livres, par séries de 5 ou 6. **En pause** depuis le 17 décembre 2026 : ne pas proposer de liste de livres sans demande. Le 18 décembre, 5 livres sur l’IA ajoutés à la demande (spec 008) |
 | 3 | Version audio : MP3 générés à l’avance par l’outil voix d’Horizon. Spec `005-audio.md`, validée, non codée |
 
 ## 7. Technique
@@ -60,7 +60,7 @@ Même pile que Boussole : Preact, TypeScript, Vite, PWA, Vitest, Playwright. Soc
 
 ## 9. Reste ouvert
 
-1. Relecture des 8 résumés par une personne qui connaît les livres.
+1. Relecture des 13 résumés par une personne qui connaît les livres.
 2. Vérification juridique sur les résumés.
 3. Essai sur un vrai iPhone 12 mini (révision à choix, graphique de Progrès, message des points).
 4. Recherche de marque déposée sur le nom.

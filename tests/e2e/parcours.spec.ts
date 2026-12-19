@@ -171,3 +171,21 @@ test('fonctionne hors ligne après la première visite', async ({ page, context 
   await aller(page, '#lire/equipe/1');
   await expect(page.getByRole('heading', { level: 1, name: 'Tout commence par la confiance' })).toBeVisible();
 });
+
+test('retour sur la bibliothèque : même recherche et même position, quel que soit le lien', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await ouvrir(page, '#livres');
+  await page.getByLabel('Chercher un titre').fill('a');
+  await page.evaluate(() => scrollTo(0, 900));
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(900);
+  for (const sortie of ['goBack', 'lien', 'onglet'] as const) {
+    await page.locator('a.livre').nth(8).click();
+    await expect(page.locator('main h1')).toBeFocused();
+    expect(await page.evaluate(() => Math.round(scrollY)), `fiche (${sortie})`).toBe(0);
+    if (sortie === 'goBack') await page.goBack();
+    else if (sortie === 'lien') await page.locator('a.retour').first().click();
+    else await page.locator('nav.nav a[href="#livres"]').click();
+    await expect(page.getByLabel('Chercher un titre')).toHaveValue('a');
+    await expect.poll(() => page.evaluate(() => Math.round(scrollY)), sortie).toBe(900);
+  }
+});

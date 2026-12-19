@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.9.1 (20 décembre 2026)
+
+- Livres : au retour d’une fiche (lien Retour, onglet ou bouton Précédent), la liste retrouve sa position d’avant, avec la recherche et le sujet ; chaque fiche s’ouvre en haut.
+
 ## 0.9.0 (19 décembre 2026)
 
 Recherche des livres (spec 011).
